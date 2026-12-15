@@ -59,7 +59,7 @@ body.bigmode #tools{display:none}
   <div id="gstate" role="status"></div>
   <div id="gdiag"></div>
   <small>Il codice è sul PC, nel Reader video: premi «Lavagna tablet».</small>
-  <small class="by">Data Mampro’s Volley · Creato da Alessandro Mamprin · lavagna v133</small>
+  <small class="by">Data Mampro’s Volley · Creato da Alessandro Mamprin · lavagna v137</small>
 </div>
 <div id="app" hidden>
   <div id="padwrap"><div id="pad"><video id="tv" muted playsinline autoplay hidden></video><img id="bg" alt=""><div id="novid">Nessun video</div><canvas id="cv"></canvas></div></div>
@@ -432,6 +432,8 @@ var LAV = (function () {
   $('big').addEventListener('click', function () { bigMode(true); });
   $('fab-menu').addEventListener('click', function () { bigMode(false); });
   $('fab-undo').addEventListener('click', function () { $('undo').click(); });
+  /* lo schermo resta acceso: il blocco si perde quando il tablet cambia app o si oscura, qui lo richiedo al ritorno */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && connected) { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} } });
   $('exit').addEventListener('click', exit);
   $('go').addEventListener('click', function () { if (running && !connected) { exit(); gstate('Scollegato. Scrivi il codice che vedi sul PC e premi «Collega».'); } else start(); });
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });

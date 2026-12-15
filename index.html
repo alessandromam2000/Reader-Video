@@ -869,7 +869,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v136</small></h1>
+      <h1>Reader scout video <small class="ver">v137</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
@@ -3600,9 +3600,10 @@ var LAV = (function () {
           if (r.type === 'candidate-pair' && (r.nominated || r.selected) && r.currentRoundTripTime) rtt = Math.max(rtt, r.currentRoundTripTime);
           if (r.type === 'outbound-rtp' && r.kind === 'video' && r.qualityLimitationReason) lim = r.qualityLimitationReason;
         });
-        var bad = rtt > 0.25 || lim === 'bandwidth' || lim === 'cpu';
-        if (bad) { okN = 0; if (lvl < LVL.length - 1) { lvl++; tune(); } }
-        else if (++okN >= 6 && lvl > 0) { okN = 0; lvl--; tune(); }
+        /* 'bandwidth' e' normale mentre il collegamento prende velocita': si scende solo con ritardo alto o PC in affanno (2 volte di fila), si risale in 9 s */
+        var bad = rtt > 0.3 || lim === 'cpu';
+        if (bad) { okN = 0; if (++adapt.nb >= 2 && lvl < LVL.length - 1) { adapt.nb = 0; lvl++; tune(); } }
+        else { adapt.nb = 0; if (++okN >= 3 && lvl > 0) { okN = 0; lvl--; tune(); } }
       }).catch(function () {});
     }
     function tune() {
@@ -3656,7 +3657,7 @@ var LAV = (function () {
       connected = true; setState('Tablet collegato ✓', true); refresh(); toast('Tablet collegato: puoi disegnare sopra il video.');
       clearInterval(stIv); clearInterval(frIv); clearInterval(adIv);
       clearInterval(trIv); trIv = setInterval(pickTrack, 1000); pickTrack();
-      clearInterval(adIv); lvl = 0; okN = 0; adIv = setInterval(adapt, 3000);
+      clearInterval(adIv); lvl = 0; okN = 0; adapt.nb = 0; adIv = setInterval(adapt, 3000);
       stIv = setInterval(sendState, 500); frIv = setInterval(function () { if (!vid.paused) sendFrame(); }, 1000);
       sendState(); setTimeout(sendFrame, 200); startPaint();
     }
