@@ -901,6 +901,22 @@ body.ms-use .teambar .tb-who { opacity: .4; pointer-events: none; }
   body:not(.theater) #alzbar.compatto > div:first-child > :not(b):not(#alz-n):not(#alz-prev):not(#alz-next):not(#alz-mark):not(#alz-play):not(#alz-autoall):not(#alz-nextinc):not(#alz-more) { display: none; }
   body:not(.theater) #alzbar.compatto #alz-list > :not(:first-child), body:not(.theater) #alzbar.compatto #alz-list > div:first-child > :not(b) { display: none !important; }
 }
+/* schermo intero con Traiettorie alzata: il pannello ha un'altezza FISSA, cosi' il video non si rimpicciolisce mentre calcola.
+   Chiuso: una riga di comandi + il messaggio. «Altri comandi»: piu' alto, e la tabella scorre li' dentro. */
+@media (min-width: 700px) {
+  body.theater #alz-more { display: inline-block; flex: none; }
+  body.theater .dock > #alzbar { flex: none; box-sizing: border-box; margin: 0 !important; padding: 5px 8px !important; height: min(250px, 32vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body.theater .dock > #alzbar .btn { padding: 4px 9px; font-size: 13px; }
+  body.theater .dock > #alzbar.compatto { height: 92px; overflow: hidden; }
+  body.theater #alzbar.compatto > div:first-child { flex-wrap: nowrap !important; white-space: nowrap; overflow: hidden; }
+  body.theater #alzbar.compatto > div:first-child > * { flex: none; }
+  body.theater #alzbar.compatto > div:first-child > #alz-n { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body.theater #alzbar.compatto > div:first-child > :not(b):not(#alz-n):not(#alz-mark):not(#alz-play):not(#alz-autoall):not(#alz-nextinc):not(#alz-more) { display: none; }
+  body.theater #alzbar.compatto #alz-more { margin-left: auto; }
+  body.theater #alzbar.compatto > #alz-list { display: none; }
+  body.theater #alzbar.compatto > #alz-msg { max-height: 2.9em; line-height: 1.4; overflow-y: auto; }
+  body.theater .dock > #alzbar:not(.compatto) #alz-list > div[style*="max-height"] { max-height: none !important; overflow: visible !important; }
+}
 </style>
 </head><body>
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0D1619;color:#E4EDF0;display:none;align-items:center;justify-content:center;font-family:system-ui,sans-serif">
@@ -923,7 +939,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v138</small></h1>
+      <h1>Reader scout video <small class="ver">v139</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
