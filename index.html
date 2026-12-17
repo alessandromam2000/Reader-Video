@@ -847,6 +847,60 @@ body.ms-use .teambar .tb-who { opacity: .4; pointer-events: none; }
 .msmk .chip { cursor: pointer; }
 .msbox .mswarn { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 700; }
 
+
+/* ---------- Video sul computer (non a schermo intero): la pagina non scorre, scorre solo l'elenco delle azioni ---------- */
+#f-tog, #alz-more { display: none; }
+@media (min-width: 900px) {
+  body[data-page="analisi"]:not(.theater) { height: 100vh; overflow: hidden; padding-block: 8px; }
+  body[data-page="analisi"]:not(.theater) .app { height: 100%; gap: 8px; }
+  body[data-page="analisi"]:not(.theater) .app > * { flex: none; }
+  body[data-page="analisi"]:not(.theater) .app > .top { padding-bottom: 6px; }
+  body[data-page="analisi"]:not(.theater) .app > .teambar { padding: 5px 10px; margin: 0; }
+  body[data-page="analisi"]:not(.theater) .app > .teambar .tb-who { flex-direction: row; align-items: center; gap: 10px; }
+  body[data-page="analisi"]:not(.theater) .app > .panes { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  /* sinistra: video e comandi sempre interi; se manca spazio si rimpicciolisce il video */
+  body[data-page="analisi"]:not(.theater) .stage { position: static; align-self: stretch; height: 100%; max-height: none; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
+  body[data-page="analisi"]:not(.theater) .stage .dock { display: contents; }
+  body[data-page="analisi"]:not(.theater) .dock > * { flex: none; }
+  body[data-page="analisi"]:not(.theater) .dock > .screen-wrap { flex: 0 20 auto; min-height: 150px; max-height: none; }
+  body[data-page="analisi"]:not(.theater) .dock > .marks { margin: 0; }
+  body[data-page="analisi"]:not(.theater) .dock > .notebox { margin: 0; }
+  body[data-page="analisi"]:not(.theater) .dock > .now .who { font-size: 22px; }
+  body[data-page="analisi"]:not(.theater) .dock > .now .tc { font-size: 24px; }
+  body[data-page="analisi"]:not(.theater) .setbox { flex: none; margin: 0; }
+  body[data-page="analisi"]:not(.theater) .setbox > summary { padding: 7px 12px; }
+  body[data-page="analisi"]:not(.theater) .setbox[open] { flex: 0 1 auto; min-height: 90px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body[data-page="analisi"]:not(.theater) .setbox[open] > summary { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+  /* destra: filtri chiusi in una riga col riassunto, poi l'elenco che riempie tutta l'altezza */
+  body[data-page="analisi"]:not(.theater) .browser { position: static; height: 100%; max-height: none; min-height: 0; overflow: hidden; gap: 8px; }
+  body[data-page="analisi"]:not(.theater) .browser > * { flex: none; }
+  body[data-page="analisi"]:not(.theater) .browser > .list-scroll { flex: 1 1 0; min-height: 120px; max-height: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body[data-page="analisi"]:not(.theater) .browser > .filters { max-height: 55%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body[data-page="analisi"]:not(.theater) .listhead { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0; }
+  body[data-page="analisi"]:not(.theater) .listhead .count { order: 1; }
+  body[data-page="analisi"]:not(.theater) .listhead .count b { font-size: 21px; }
+  body[data-page="analisi"]:not(.theater) .listhead .legend { order: 2; flex: 1 1 auto; }
+  body[data-page="analisi"]:not(.theater) .listhead #mon-open { order: 3; margin-left: auto; }
+  body[data-page="analisi"]:not(.theater) .listhead #mv-syn-open { order: 4; }
+  body[data-page="analisi"]:not(.theater) .listhead .dist { order: 5; flex: 1 1 100%; }
+  body[data-page="analisi"]:not(.theater) .stats { margin: 0; padding: 4px 10px; }
+  body[data-page="analisi"]:not(.theater) .stats .st.sc { display: none; }   /* gli stessi numeri sono gia' nella legenda colorata sopra */
+  #f-tog { display: block; grid-column: 1 / -1; order: -1; justify-self: start; position: sticky; top: 0; z-index: 3; box-shadow: 0 0 0 4px var(--surface); }
+  body.theater #f-tog, .filters.editing #f-tog, .filters.ms-on #f-tog { display: none; }
+  body:not(.theater) .filters.fchiusi:not(.editing):not(.ms-on) { display: flex; align-items: center; gap: 10px; padding: 6px 8px; overflow: visible; }
+  body:not(.theater) .filters.fchiusi:not(.editing):not(.ms-on) > :not(.qsum):not(#f-tog) { display: none; }
+  body:not(.theater) .filters.fchiusi:not(.editing):not(.ms-on) > .qsum { flex: 1 1 auto; min-width: 0; padding: 4px 10px; cursor: pointer; }
+  body:not(.theater) .filters.fchiusi:not(.editing):not(.ms-on) > .qsum:empty::before { content: "Nessun filtro: tutte le azioni"; color: var(--muted); }
+  body:not(.theater) .filters.fchiusi:not(.editing):not(.ms-on) > #f-tog { order: 2; flex: none; }
+  /* Traiettorie alzata accese: il loro pannello sta in cima alla colonna di destra */
+  body:not(.theater) .browser > #alzbar { margin: 0 !important; padding: 6px 8px !important; max-height: 62%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body:not(.theater) .browser > #alzbar .btn { padding: 4px 8px; font-size: 12.5px; }
+  body:not(.theater) .browser > #alzbar #alz-list { margin-top: 6px !important; padding-top: 6px !important; }
+  body:not(.theater) .browser > #alzbar #alz-list > div[style*="max-height"] { max-height: 22vh !important; }
+  body:not(.theater) #alz-more { display: inline-block; }
+  body:not(.theater) #alzbar.compatto > div:first-child > :not(b):not(#alz-n):not(#alz-prev):not(#alz-next):not(#alz-mark):not(#alz-play):not(#alz-autoall):not(#alz-nextinc):not(#alz-more) { display: none; }
+  body:not(.theater) #alzbar.compatto #alz-list > :not(:first-child), body:not(.theater) #alzbar.compatto #alz-list > div:first-child > :not(b) { display: none !important; }
+}
 </style>
 </head><body>
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0D1619;color:#E4EDF0;display:none;align-items:center;justify-content:center;font-family:system-ui,sans-serif">
@@ -869,7 +923,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v137</small></h1>
+      <h1>Reader scout video <small class="ver">v138</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
@@ -997,7 +1051,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
       <p class="hint" id="time-lock" hidden style="margin:0 0 8px">🔒 Stai guardando una sintesi: i tempi (secondi prima e durata) sono quelli con cui è stata creata e non si possono cambiare.</p>
       <div class="settings">
         <div class="sgroup">
-          <span class="label" id="l-pre">Secondi prima del contatto</span>
+          <span class="label" id="l-pre">Inizio della clip (− prima del contatto, + dopo)</span>
           <div class="chips" role="radiogroup" aria-labelledby="l-pre" id="ch-pre"></div>
         </div>
         <div class="sgroup">
@@ -1696,7 +1750,9 @@ var FastMon = (function () {
   var $ = function (id) { return document.getElementById(id); };
   var EV_VAR = { '#': '--ev-hash', '+': '--ev-plus', '!': '--ev-excl', '-': '--ev-minus', '/': '--ev-slash', '=': '--ev-err' };
   var EV_NAME = { '#': 'punto / perfetta', '+': 'positiva', '!': 'neutra', '-': 'negativa', '/': 'murata / coperta', '=': 'errore' };
-  var PRE_OPTS = [0, 1, 2, 3, 4, 5, 8];
+  var PRE_OPTS = [8, 5, 4, 3, 2, 1, 0, -1, -2, -3];
+  /* inizio della clip: 3 -> «−3 s» (prima del contatto), -2 -> «+2 s» (dopo il contatto) */
+  function preTxt(p) { p = +p || 0; return p > 0 ? '−' + p + ' s' : p < 0 ? '+' + (-p) + ' s' : '0 s'; }
   var DUR_OPTS = [
     { v: '2', l: '2 s' }, { v: '3', l: '3 s' }, { v: '4', l: '4 s' }, { v: '5', l: '5 s' }, { v: '6', l: '6 s' },
     { v: '8', l: '8 s' }, { v: '10', l: '10 s' }, { v: 'next', l: 'Contatto succ.' }, { v: 'rally', l: 'Fine scambio' },
@@ -1715,7 +1771,7 @@ var FastMon = (function () {
 
   try {
     var saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-    if (saved) { S.pre = saved.pre; S.dur = saved.dur; S.spd = saved.spd; S.stop = saved.v2 ? saved.stop : (saved.stop === 'stop' ? 'next' : saved.stop); }
+    if (saved) { S.pre = isFinite(+saved.pre) && saved.pre !== null ? +saved.pre : 3; S.dur = saved.dur; S.spd = saved.spd; S.stop = saved.v2 ? saved.stop : (saved.stop === 'stop' ? 'next' : saved.stop); }
   } catch (e) {}
   function saveSettings() {
     try { localStorage.setItem(LS_KEY, JSON.stringify({ pre: S.pre, dur: S.dur, spd: S.spd, stop: S.stop, v2: 1 })); } catch (e) {}
@@ -2761,6 +2817,7 @@ var FastMon = (function () {
     else if (dur === 'rally3') end = c.rallyEnd != null ? c.rallyEnd + 3 : c.t + 10;
     else end = c.t + Number(dur);
     if (end < c.t + 2) end = c.t + 2;
+    if (end < start + 2) end = start + 2;   /* inizio dopo il contatto: la clip dura comunque almeno 2 s */
     return { start: start, end: end };
   }
   function videoFor(c) {
@@ -2775,6 +2832,11 @@ var FastMon = (function () {
     vid.addEventListener('loadedmetadata', done);
   }
   var everSel = false;   /* l'utente ha già scelto un'azione: se cambia la ricerca parte la prima della nuova lista */
+  function attaccate(v) {
+    var t = vid.currentTime, d = clip.start - t, cl = synCur().clips;
+    if (!synOpen || vid.paused || vid.dataset.url !== v.url || d < -2.5 || d > 3.3 || t > clip.end - 0.3) return false;
+    return !(cl || []).some(function (k) { return k.st > t - 0.2 && k.st < clip.start - 0.2; });   /* in mezzo c'e' un'azione fuori dall'elenco: si salta */
+  }
   function select(q, autoplay, quiet, seamless) {
     if (q < 0 || q >= queue.length) return;
     if (q >= rendered) renderMore(q + 60);
@@ -2784,7 +2846,7 @@ var FastMon = (function () {
     var v = videoFor(c);
     if (!v) { vid.pause(); vid.removeAttribute('src'); vid.dataset.url = ''; toast('Il video di questa partita non è ancora collegato.'); S.all = false; syncAllBtn(); return; }
     /* sintesi: i passaggi sono quasi attaccati nel video montato, quindi senza saltare indietro il cambio e' fluido */
-    if (seamless && autoplay && synOpen && !vid.paused && vid.dataset.url === v.url && (synCur().clips ? (clip.start - vid.currentTime >= -0.3 && clip.start - vid.currentTime <= 3.3) : Math.abs(clip.start - vid.currentTime) < 1.5)) { vid.playbackRate = S.spd; return; }
+    if (seamless && autoplay && attaccate(v)) { vid.playbackRate = S.spd; return; }
     ensureSrc(v, function () {
       vid.currentTime = clip.start; vid.playbackRate = S.spd;
       if (autoplay) play(); else vid.pause();
@@ -2794,7 +2856,7 @@ var FastMon = (function () {
   function tick() {
     if (!clip) return;
     var t = vid.currentTime; updateBar(t);
-    if ((S.stop === 'stop' || S.stop === 'next') && t >= clip.end) clipEnded();
+    if ((S.stop === 'stop' || S.stop === 'next') && t >= clip.end - (synOpen ? 0.09 * Math.max(1, vid.playbackRate) : 0)) clipEnded();
   }
   function clipEnded() {
     if ((S.all || S.stop === 'next') && cur < queue.length - 1) { select(cur + 1, true, false, true); return; }
@@ -2862,29 +2924,35 @@ var FastMon = (function () {
     });
   }
 
-  function trovaAlzata(pti, T0) {
+  /* veloce = primo tempo (codice AQ): alzata corta, la centrale la colpisce anche mentre sale. Regola provata su 6 primi tempi cliccati a mano: 6 su 6 */
+  function trovaAlzata(pti, T0, veloce) {
     if (pti.length < MINP) return null;
     var P = togliSalti(pti), T = P.map(function (p) { return p[0]; }), X = P.map(function (p) { return p[1]; }), Y = P.map(function (p) { return p[2]; }), cand = [], i, j, k;
     for (i = 0; i < P.length; i++) {
-      if (!(T[i] >= T0 - 0.1 && T[i] <= T0 + 1.7)) continue;
+      if (!(T[i] >= T0 - 0.1 && T[i] <= T0 + (veloce ? 2.6 : 1.7))) continue;
       if (Y[i] < 30) continue;   /* il tocco del palleggiatore si vede: non parte dal bordo alto */
       for (j = i + MINP - 1; j < P.length; j++) {
-        var D = T[j] - T[i]; if (D < 0.3) continue; if (D > 2.5) break;
+        var D = T[j] - T[i]; if (D < (veloce ? 0.2 : 0.3)) continue; if (D > 2.5) break;
         var tt = T.slice(i, j + 1).map(function (t) { return t - T[i]; }), xs = X.slice(i, j + 1), ys = Y.slice(i, j + 1), f = fit(tt, xs, ys);
         if (!f[0]) continue;
         var n = 0, ok0, ok1; for (k = 0; k < tt.length; k++) { var d = dist(f[0], f[1], tt[k], xs[k], ys[k]) <= TOLL; if (d) n++; if (k === 0) ok0 = d; if (k === tt.length - 1) ok1 = d; }
         if (n / tt.length < 0.85 || !ok0 || !ok1) continue;
         if (!(f[1][2] >= 150 && f[1][2] <= 3000)) continue;   /* gravita' credibile */
         if (f[1][1] > 0) continue;                             /* all'inizio la palla sale */
-        if (f[1][1] + 2 * f[1][2] * D <= 0) continue;         /* alla fine scende: l'attaccante la colpisce in discesa */
+        if (!veloce && f[1][1] + 2 * f[1][2] * D <= 0) continue;         /* alla fine scende: l'attaccante la colpisce in discesa */
         cand.push({ i: i, j: j, n: n, D: D, fx: f[0], fy: f[1] });
       }
     }
     cand.sort(function (a, b) { return b.n - a.n || b.D - a.D; });
     var scelte = [];
-    cand.forEach(function (c) { if (c.n >= 12 && scelte.every(function (s) { return c.j <= s.i + 2 || c.i >= s.j - 2; })) scelte.push(c); });
+    cand.forEach(function (c) { if (c.n >= (veloce ? 7 : 12) && scelte.every(function (s) { return c.j <= s.i + 2 || c.i >= s.j - 2; })) scelte.push(c); });
     if (!scelte.length) return null;
     var best = scelte.reduce(function (a, b) { return T[b.i] > T[a.i] ? b : a; });   /* l'alzata viene dopo la ricezione */
+    if (veloce) {   /* primo tempo: la parabola corta che parte appena finisce la ricezione, altrimenti la prima corta */
+      var ord = scelte.slice().sort(function (a, b) { return T[a.i] - T[b.i]; }), corte = ord.filter(function (c) { return c.D <= 0.7; });
+      var catena = corte.filter(function (c) { return ord.some(function (o) { return o !== c && o.D > c.D && T[c.i] - T[o.j] >= 0 && T[c.i] - T[o.j] <= 0.2; }); });
+      if (catena.length) best = catena[0]; else if (corte.length) best = corte[0];
+    }
     var bi = best.i, fx = best.fx, fy = best.fy; i = best.i; j = best.j;
     while (i > 0 && Y[i - 1] >= 30 && T[i] - T[i - 1] <= 2.5 / FPS && dist(fx, fy, T[i - 1] - T[bi], X[i - 1], Y[i - 1]) <= 10) i--;
     while (j < P.length - 1 && T[j + 1] - T[j] <= 2.5 / FPS && dist(fx, fy, T[j + 1] - T[bi], X[j + 1], Y[j + 1]) <= 10) j++;
@@ -2892,7 +2960,7 @@ var FastMon = (function () {
     for (k = i; k <= j; k++) if (dist(fx, fy, T[k] - T[bi], X[k], Y[k]) <= 10) { t2.push(T[k] - T[i]); x2.push(X[k]); y2.push(Y[k]); }
     var g = fit(t2, x2, y2), vis = 0;
     for (var tf = 0; tf <= T[j] - T[i] + 1e-6; tf += 1 / FPS) { var px = pv(g[0], tf); if (pv(g[1], tf) >= 8 && px >= 0 && px <= 1279) vis++; }   /* fotogrammi in cui la palla dovrebbe essere nell'immagine */
-    return { t0: T[i], D: T[j] - T[i], fx: g[0], fy: g[1], est: false, auto: true, ai: true, hits: t2.length, of: Math.round((T[j] - T[i]) * FPS) + 1, vis: Math.max(vis, 1) };
+    return { t0: T[i], D: T[j] - T[i], fx: g[0], fy: g[1], est: false, auto: true, ai: true, veloce: !!veloce, hits: t2.length, of: Math.round((T[j] - T[i]) * FPS) + 1, vis: Math.max(vis, 1) };
   }
 
   async function create(modelBytes) {
@@ -2922,7 +2990,7 @@ var FastMon = (function () {
     return {
       provider: sess._prov,
       /* seek(t) deve portare il video al tempo t e aspettare il fotogramma */
-      track: async function (vid, T0, seek, progress) {
+      track: async function (vid, T0, seek, progress, veloce) {
         var W = vid.videoWidth || 1280, H = vid.videoHeight || 720, f0 = Math.floor((T0 - 1) * FPS), N = 4 * FPS, pti = [], blk = [];
         for (var i = 0; i < N; i++) {
           await seek((f0 + i) / FPS + 0.5 / FPS); blk.push(gray(vid));
@@ -2932,12 +3000,257 @@ var FastMon = (function () {
             blk = []; if (progress) progress((i + 1) / N);
           }
         }
-        return trovaAlzata(pti, T0);
+        /* le soglie sono in punti di un video 1280x720: con video piu' grandi (es. 1920x1080) calcolo in quella scala e poi riporto la curva alla misura vera */
+        var sk = W / 1280; if (Math.abs(sk - 1) < 0.01) return trovaAlzata(pti, T0, veloce);
+        var r = trovaAlzata(pti.map(function (p) { return [p[0], p[1] / sk, p[2] / sk]; }), T0, veloce); if (!r) return r;
+        r.fx = r.fx.map(function (v) { return v * sk; }); r.fy = r.fy.map(function (v) { return v * sk; }); return r;
       },
       _trovaAlzata: trovaAlzata
     };
   }
   window.AlzAI = { create: create, trovaAlzata: trovaAlzata };
+})();
+
+/* Calibrazione della telecamera dal campo e altezza della palla al colpo (Data Mampro's Volley).
+   Mondo in metri: X attraverso il campo (-4.5 sinistra, +4.5 destra, guardando dalla telecamera),
+   Y lungo il campo (rete = 0, fondo vicino alla telecamera = -9), Z in alto (pavimento = 0).
+   Uso: var cal = AlzCal.calibra(punti, W, H)   punti = [{w:[X,Y,Z], p:[u,v]}, ...] (almeno 6, in pixel del video)
+        AlzCal.altezza(cal, u, v, yPiano)        altezza (m) della palla vista in (u,v) se si trova a Y = yPiano
+   Provato contro OpenCV (solvePnP) sulla partita MAG-VAL: stessi risultati entro 1-2 cm. */
+(function () {
+  'use strict';
+  function rod(r) {   /* vettore di rotazione -> matrice 3x3 */
+    var th = Math.hypot(r[0], r[1], r[2]);
+    if (th < 1e-12) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    var k = [r[0] / th, r[1] / th, r[2] / th], c = Math.cos(th), s = Math.sin(th), v = 1 - c;
+    return [c + k[0] * k[0] * v, k[0] * k[1] * v - k[2] * s, k[0] * k[2] * v + k[1] * s,
+            k[1] * k[0] * v + k[2] * s, c + k[1] * k[1] * v, k[1] * k[2] * v - k[0] * s,
+            k[2] * k[0] * v - k[1] * s, k[2] * k[1] * v + k[0] * s, c + k[2] * k[2] * v];
+  }
+  function irod(R) {   /* matrice 3x3 -> vettore di rotazione */
+    var c = Math.max(-1, Math.min(1, (R[0] + R[4] + R[8] - 1) / 2)), th = Math.acos(c);
+    if (th < 1e-9) return [0, 0, 0];
+    var s = 2 * Math.sin(th), k = [(R[7] - R[5]) / s, (R[2] - R[6]) / s, (R[3] - R[1]) / s];
+    if (Math.abs(s) < 1e-6) {   /* rotazione di ~180 gradi */
+      var x = Math.sqrt(Math.max(0, (R[0] + 1) / 2)), y = Math.sqrt(Math.max(0, (R[4] + 1) / 2)), z = Math.sqrt(Math.max(0, (R[8] + 1) / 2));
+      if (R[1] < 0) y = -y; if (R[2] < 0) z = -z; return [x * th, y * th, z * th];
+    }
+    return [k[0] * th, k[1] * th, k[2] * th];
+  }
+  function proj(P, W, H, X) {   /* P = [f, r0, r1, r2, t0, t1, t2] */
+    var R = rod([P[1], P[2], P[3]]), x = R[0] * X[0] + R[1] * X[1] + R[2] * X[2] + P[4], y = R[3] * X[0] + R[4] * X[1] + R[5] * X[2] + P[5], z = R[6] * X[0] + R[7] * X[1] + R[8] * X[2] + P[6];
+    return [P[0] * x / z + W / 2, P[0] * y / z + H / 2, z];
+  }
+  function solveLin(A, b) {   /* sistema lineare n x n (Gauss con pivot) */
+    var n = b.length, M = A.map(function (r, i) { return r.slice().concat([b[i]]); }), i, j, k;
+    for (i = 0; i < n; i++) {
+      var p = i; for (j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j;
+      var tmp = M[i]; M[i] = M[p]; M[p] = tmp; if (Math.abs(M[i][i]) < 1e-15) return null;
+      for (j = i + 1; j < n; j++) { var f = M[j][i] / M[i][i]; for (k = i; k <= n; k++) M[j][k] -= f * M[i][k]; }
+    }
+    var x = new Array(n); for (i = n - 1; i >= 0; i--) { var s = M[i][n]; for (j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; }
+    return x;
+  }
+  function res(P, pts, W, H) { var r = []; pts.forEach(function (q) { var u = proj(P, W, H, q.w); r.push(u[0] - q.p[0], u[1] - q.p[1]); }); return r; }
+  function sq(r) { var s = 0; r.forEach(function (x) { s += x * x; }); return s; }
+  function lm(P, pts, W, H, libero, it) {   /* Levenberg-Marquardt; libero = indici dei parametri che si muovono */
+    var lam = 1e-3, r = res(P, pts, W, H), e = sq(r);
+    for (var k = 0; k < (it || 100); k++) {
+      var J = libero.map(function (j) { var Q = P.slice(), h = j === 0 ? 1e-3 * Math.max(1, P[0]) : (j < 4 ? 1e-6 : 1e-5); Q[j] += h; var r2 = res(Q, pts, W, H); return r2.map(function (x, i) { return (x - r[i]) / h; }); });
+      var n = libero.length, A = [], g = [], a, b, i;
+      for (a = 0; a < n; a++) { A.push([]); var s = 0; for (i = 0; i < r.length; i++) s += J[a][i] * r[i]; g.push(-s); for (b = 0; b < n; b++) { var t = 0; for (i = 0; i < r.length; i++) t += J[a][i] * J[b][i]; A[a].push(t); } }
+      var fatto = false;
+      for (var tent = 0; tent < 10; tent++) {
+        var Al = A.map(function (row, i2) { return row.map(function (x, j2) { return i2 === j2 ? x * (1 + lam) + 1e-12 : x; }); });
+        var d = solveLin(Al, g); if (!d) { lam *= 10; continue; }
+        var Q = P.slice(); libero.forEach(function (j, q) { Q[j] += d[q]; });
+        var r2 = res(Q, pts, W, H), e2 = sq(r2);
+        if (e2 < e && Q[0] > 0) { P = Q; r = r2; var ok = e - e2 < 1e-10 * (1 + e); e = e2; lam = Math.max(lam / 3, 1e-9); fatto = true; if (ok) return P; break; }
+        lam *= 5;
+      }
+      if (!fatto) break;
+    }
+    return P;
+  }
+  function omografia(pts, W, H) {   /* pavimento (X,Y) -> pixel centrati (u-W/2, v-H/2), con normalizzazione */
+    var n = pts.length, mx = 0, my = 0, mu = 0, mv = 0;
+    pts.forEach(function (q) { mx += q.w[0] / n; my += q.w[1] / n; mu += (q.p[0] - W / 2) / n; mv += (q.p[1] - H / 2) / n; });
+    var sx = 0, su = 0; pts.forEach(function (q) { sx += Math.hypot(q.w[0] - mx, q.w[1] - my) / n; su += Math.hypot(q.p[0] - W / 2 - mu, q.p[1] - H / 2 - mv) / n; });
+    sx = Math.SQRT2 / sx; su = Math.SQRT2 / su;
+    var A = [], b = [];
+    pts.forEach(function (q) {
+      var X = (q.w[0] - mx) * sx, Y = (q.w[1] - my) * sx, u = (q.p[0] - W / 2 - mu) * su, v = (q.p[1] - H / 2 - mv) * su;
+      A.push([X, Y, 1, 0, 0, 0, -u * X, -u * Y]); b.push(u); A.push([0, 0, 0, X, Y, 1, -v * X, -v * Y]); b.push(v);
+    });
+    var N = [], c = [], i, j, k;
+    for (i = 0; i < 8; i++) { N.push([]); var s = 0; for (k = 0; k < A.length; k++) s += A[k][i] * b[k]; c.push(s); for (j = 0; j < 8; j++) { var t = 0; for (k = 0; k < A.length; k++) t += A[k][i] * A[k][j]; N[i].push(t); } }
+    var h = solveLin(N, c); if (!h) return null;
+    var Hn = [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+    /* togli la normalizzazione: H = Tu^-1 * Hn * Tx */
+    var Tx = [sx, 0, -sx * mx, 0, sx, -sx * my, 0, 0, 1], Tui = [1 / su, 0, mu, 0, 1 / su, mv, 0, 0, 1];
+    function mul(a, b2) { var o = []; for (var r = 0; r < 3; r++) for (var q = 0; q < 3; q++) o.push(a[r * 3] * b2[q] + a[r * 3 + 1] * b2[3 + q] + a[r * 3 + 2] * b2[6 + q]); return o; }
+    return mul(mul(Tui, Hn), Tx);
+  }
+  function posaDaOmografia(Hm, f) {   /* posizione della telecamera per una focale data */
+    var k1 = [Hm[0] / f, Hm[3] / f, Hm[6]], k2 = [Hm[1] / f, Hm[4] / f, Hm[7]], k3 = [Hm[2] / f, Hm[5] / f, Hm[8]];
+    var l = 1 / Math.hypot(k1[0], k1[1], k1[2]); if (k3[2] * l < 0) l = -l;
+    var r1 = k1.map(function (x) { return x * l; }), r2 = k2.map(function (x) { return x * l; }), t = k3.map(function (x) { return x * l; });
+    var r3 = [r1[1] * r2[2] - r1[2] * r2[1], r1[2] * r2[0] - r1[0] * r2[2], r1[0] * r2[1] - r1[1] * r2[0]];
+    var R = [r1[0], r2[0], r3[0], r1[1], r2[1], r3[1], r1[2], r2[2], r3[2]];
+    for (var it = 0; it < 20; it++) {   /* rendo la matrice una rotazione vera: R = (R + R^-T) / 2 */
+      var a = R, det = a[0] * (a[4] * a[8] - a[5] * a[7]) - a[1] * (a[3] * a[8] - a[5] * a[6]) + a[2] * (a[3] * a[7] - a[4] * a[6]);
+      var inv = [(a[4] * a[8] - a[5] * a[7]) / det, (a[2] * a[7] - a[1] * a[8]) / det, (a[1] * a[5] - a[2] * a[4]) / det, (a[5] * a[6] - a[3] * a[8]) / det, (a[0] * a[8] - a[2] * a[6]) / det, (a[2] * a[3] - a[0] * a[5]) / det, (a[3] * a[7] - a[4] * a[6]) / det, (a[1] * a[6] - a[0] * a[7]) / det, (a[0] * a[4] - a[1] * a[3]) / det];
+      R = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { var r = (i / 3) | 0, c = i % 3; return (a[i] + inv[c * 3 + r]) / 2; });
+    }
+    var rv = irod(R); return [f, rv[0], rv[1], rv[2], t[0], t[1], t[2]];
+  }
+  function calibra(pts, W, H) {
+    var pav = pts.filter(function (q) { return Math.abs(q.w[2]) < 1e-9; });
+    if (pav.length < 4 || pts.length < 6) throw new Error('servono almeno 6 punti, di cui 4 sul pavimento');
+    var Hm = omografia(pav, W, H); if (!Hm) throw new Error('punti del campo non validi (allineati?)');
+    var best = null;
+    for (var f = 0.4 * W; f <= 5 * W; f *= 1.03) {   /* provo tante focali e tengo la migliore */
+      var P = lm(posaDaOmografia(Hm, f), pts, W, H, [1, 2, 3, 4, 5, 6], 30), e = sq(res(P, pts, W, H));
+      if (!best || e < best.e) best = { P: P, e: e };
+    }
+    var P2 = lm(best.P, pts, W, H, [0, 1, 2, 3, 4, 5, 6], 200), r = res(P2, pts, W, H), err = [];
+    for (var i = 0; i < r.length; i += 2) err.push(Math.hypot(r[i], r[i + 1]));
+    var R = rod([P2[1], P2[2], P2[3]]), t = [P2[4], P2[5], P2[6]];
+    var cam = [-(R[0] * t[0] + R[3] * t[1] + R[6] * t[2]), -(R[1] * t[0] + R[4] * t[1] + R[7] * t[2]), -(R[2] * t[0] + R[5] * t[1] + R[8] * t[2])];
+    return { P: P2, W: W, H: H, f: P2[0], cam: cam, err: err, errMedio: err.reduce(function (a, b) { return a + b; }, 0) / err.length, errMax: Math.max.apply(null, err) };
+  }
+  function punto(cal, u, v, y) {   /* raggio dalla telecamera attraverso (u,v), tagliato dal piano verticale Y = y: [X, Y, Z] */
+    var P = cal.P, R = rod([P[1], P[2], P[3]]), dx = (u - cal.W / 2) / P[0], dy = (v - cal.H / 2) / P[0];
+    var d = [R[0] * dx + R[3] * dy + R[6], R[1] * dx + R[4] * dy + R[7], R[2] * dx + R[5] * dy + R[8]], C = cal.cam;
+    if (Math.abs(d[1]) < 1e-9) return null;
+    var s = (y - C[1]) / d[1]; return s > 0 ? [C[0] + s * d[0], y, C[2] + s * d[2]] : null;
+  }
+  function altezza(cal, u, v, y) { var q = punto(cal, u, v, y); return q ? q[2] : null; }
+  function proietta(cal, X) { var q = proj(cal.P, cal.W, cal.H, X); return [q[0], q[1]]; }
+  window.AlzCal = { calibra: calibra, altezza: altezza, punto: punto, proietta: proietta };
+})();
+
+/* Momento preciso del colpo d'attacco (Data Mampro's Volley).
+   Parte dalla curva dell'alzata gia' trovata e segue la palla fotogramma per fotogramma confrontandola con lo sfondo
+   (mediana di fotogrammi vicini nel tempo): funziona anche palla bianca su striscione bianco.
+   Se la palla esce dall'alto la aspetta quando rientra. Il colpo e' fra l'ultimo fotogramma con la palla tonda
+   sulla sua traiettoria e il primo in cui non c'e' piu'.
+   Stesso metodo di altezza/contatto2.py (provato sui colpi cliccati a mano, errore tipico ~15 ms).
+   Tutto in pixel 1280x720 (come la curva dell'alzata).
+   Uso: var r = await AlzColpo.trova(vid, seek, it)   it = {t0, D, fx:[x0,vx], fy:[y0,vy,ay]}
+        r = {t: tempo del colpo (s), u, v: posizione della palla, rientrata: true se era uscita dall'alto} */
+(function () {
+  'use strict';
+  var FPS = 30, W = 1280, H = 720;
+  function pv(c, t) { var s = 0, p = 1; for (var i = 0; i < c.length; i++) { s += c[i] * p; p *= t; } return s; }
+  function fit1(T, Y) {   /* retta ai minimi quadrati: [a, b] con y = a + b t */
+    var n = T.length, st = 0, sy = 0, stt = 0, sty = 0; for (var i = 0; i < n; i++) { st += T[i]; sy += Y[i]; stt += T[i] * T[i]; sty += T[i] * Y[i]; }
+    var d = n * stt - st * st; if (n < 2 || Math.abs(d) < 1e-12) return [sy / n, 0]; var b = (n * sty - st * sy) / d; return [(sy - b * st) / n, b];
+  }
+  function mediana(a) { var b = Array.prototype.slice.call(a).sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+  async function trova(vid, seek, it, progress) {
+    var fx = it.fx, fy = it.fy, t0 = it.t0, D = it.D, g2 = fy[2];
+    var fs = Math.round((t0 + 0.3 * D) * FPS) - 12;          /* primo fotogramma letto */
+    var fmax = Math.round((t0 + D + 1.5) * FPS) + 13;        /* ultimo possibile (palla uscita dall'alto) */
+    function tk(i) { return (fs + i) / FPS - t0; }
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var cx = cv.getContext('2d', { willReadFrequently: true });
+    var F = {}, letti = 0;
+    async function carica(fin) {   /* legge in ordine i fotogrammi fino all'indice fin (e libera quelli vecchi) */
+      fin = Math.min(fin, fmax - fs);
+      while (letti <= fin) {
+        await seek((fs + letti) / FPS + 0.5 / FPS); cx.drawImage(vid, 0, 0, W, H);
+        var d = cx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H * 3);
+        for (var p = 0, q = 0; p < d.length; p += 4) { g[q++] = d[p]; g[q++] = d[p + 1]; g[q++] = d[p + 2]; }
+        F[letti] = g; delete F[letti - 40]; letti++;
+        if (progress) progress(Math.min(1, letti / ((D * 0.7 + 0.8) * FPS + 24)));
+      }
+    }
+    function blob(i, px, py, R, dmax) {   /* palla vicino a (px,py) nel fotogramma i */
+      var bx = Math.floor(px) - R, by = Math.floor(py) - R, S = 2 * R + 1;
+      if (bx < 0 || by < 0 || bx + S > W || by + S > H) return null;
+      var idx = []; for (var j = i - 12; j <= i + 12; j += 3) if (j >= 0 && F[j] && Math.abs(j - i) >= 6) idx.push(j);
+      if (idx.length < 4 || !F[i]) return null;
+      var d = new Float32Array(S * S), vals = new Array(idx.length), yy, xx, p;
+      for (yy = 0; yy < S; yy++) for (xx = 0; xx < S; xx++) {
+        var o = ((by + yy) * W + bx + xx) * 3, s = 0;
+        for (var c = 0; c < 3; c++) { for (var q = 0; q < idx.length; q++) vals[q] = F[idx[q]][o + c]; s += Math.abs(F[i][o + c] - mediana(vals)); }
+        d[yy * S + xx] = s;
+      }
+      var thr = Math.max(40, mediana(d) * 3), bw = new Uint8Array(S * S), er = new Uint8Array(S * S), op = new Uint8Array(S * S);
+      for (p = 0; p < S * S; p++) bw[p] = d[p] > thr ? 1 : 0;
+      for (yy = 0; yy < S - 1; yy++) for (xx = 0; xx < S - 1; xx++) { p = yy * S + xx; er[p] = bw[p] & bw[p + 1] & bw[p + S] & bw[p + S + 1]; }
+      for (yy = 0; yy < S; yy++) for (xx = 0; xx < S; xx++) { p = yy * S + xx; op[p] = er[p] | (xx > 0 ? er[p - 1] : 0) | (yy > 0 ? er[p - S] : 0) | (xx > 0 && yy > 0 ? er[p - S - 1] : 0); }
+      var lab = new Int32Array(S * S), best = null, nl = 0;
+      for (p = 0; p < S * S; p++) {
+        if (!op[p] || lab[p]) continue; nl++; var st = [p], a = 0, sx = 0, sy = 0, xa = 1e9, xb = -1, ya = 1e9, yb = -1; lab[p] = nl;
+        while (st.length) {
+          var u = st.pop(), ux = u % S, uy = (u / S) | 0; a++; sx += ux; sy += uy; if (ux < xa) xa = ux; if (ux > xb) xb = ux; if (uy < ya) ya = uy; if (uy > yb) yb = uy;
+          for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue; var vx = ux + dx, vy = uy + dy; if (vx < 0 || vy < 0 || vx >= S || vy >= S) continue;
+            var w = vy * S + vx; if (op[w] && !lab[w]) { lab[w] = nl; st.push(w); }
+          }
+        }
+        var ccx = sx / a + bx, ccy = sy / a + by, dd = Math.hypot(ccx - px, ccy - py), bw2 = xb - xa + 1, bh = yb - ya + 1;
+        if (dd < dmax && (!best || dd < best.dd)) best = { x: ccx, y: ccy, dd: dd, a: a, el: Math.max(bw2, bh) / Math.max(1, Math.min(bw2, bh)) };
+      }
+      return best;
+    }
+    /* punti sicuri nella parte centrale dell'alzata, vicini alla curva: da li' parto */
+    var on = {}, acc = [], ar = [], i;
+    /* uso i fotogrammi in cui la curva e' dentro l'immagine (le palle alte escono dall'alto a meta' alzata) */
+    var iA = Math.round((t0 + 0.25 * D) * FPS) - fs, iB = Math.round((t0 + 0.6 * D) * FPS) - fs;
+    await carica(iB + 12);
+    function prendi(a, b) { for (i = Math.max(a, 12); i <= b; i++) { if (on[i] || pv(fy, tk(i)) < 20) continue; var b0 = blob(i, pv(fx, tk(i)), pv(fy, tk(i)), 16, 6); if (b0 && b0.el <= 1.8) { on[i] = [b0.x, b0.y]; ar.push(b0.a); } } }
+    prendi(iA, iB);
+    if (ar.length < 3) { prendi(Math.round((t0 + 0.1 * D) * FPS) - fs, iA - 1); }
+    if (ar.length < 3) { var iC = Math.round((t0 + 0.85 * D) * FPS) - fs; await carica(iC + 12); prendi(iB + 1, iC); }
+    acc = Object.keys(on).map(Number).sort(function (a, b) { return a - b; });
+    if (acc.length < 3) { on = {}; acc = []; for (i = iA; i <= iB; i++) { on[i] = [pv(fx, tk(i)), pv(fy, tk(i))]; acc.push(i); } }
+    var a0 = ar.length >= 3 ? mediana(ar) : null; if (it.log) it.log.push(['inizio', acc.length, ar.length, a0, +tk(acc[acc.length - 1]).toFixed(3)]);
+    function taglia(a) { return a0 ? a >= 0.4 * a0 && a <= 2 * a0 : a >= 60 && a <= 900; }
+    var kR = -1;
+    function local(kk) {
+      var dopo = kR >= 0 ? kk.filter(function (j) { return j >= kR; }) : [];
+      kk = dopo.length >= 2 ? dopo.slice(-8) : kk.slice(-8);
+      var T = kk.map(tk), X = kk.map(function (j) { return on[j][0]; }), Y = kk.map(function (j, q) { return on[j][1] - g2 * T[q] * T[q]; });
+      return [fit1(T, X), fit1(T, Y)];
+    }
+    function pred(L, t) { return [L[0][0] + L[0][1] * t, L[1][0] + L[1][1] * t + g2 * t * t]; }
+    var kmax = Math.round((t0 + D) * FPS) - fs, k = acc[acc.length - 1], last = k, miss = 0, sopra = 0, fuori = false, rientrata = false, attesa = 0;
+    while (k + 1 < fmax - fs - 12 && miss < 2 && tk(k + 1) <= D + (fuori ? 1.5 : 0.4)) {
+      k++; await carica(k + 12);
+      var pr = pred(local(acc), tk(k));
+      if (pr[1] < 18) { sopra++; fuori = true; if (sopra > 30) break; continue; }
+      sopra = 0;
+      if (fuori && !rientrata) {   /* la palla rientra dall'alto: la cerco piu' larga */
+        var br = blob(k, pr[0], pr[1], 45, 45); if (!(br && taglia(br.a) && br.el <= 1.8)) { var b2 = blob(k, pr[0], Math.max(pr[1], 81), 80, 80); if (b2 && taglia(b2.a) && b2.el <= 1.5) br = b2; } if (it.log) it.log.push([+tk(k).toFixed(3), 'rientro', br && [Math.round(br.x), Math.round(br.y), br.a, +br.el.toFixed(2)], Math.round(pr[0]), Math.round(pr[1])]);
+        if (br && taglia(br.a) && br.el <= 1.8) { if (!a0) a0 = br.a; on[k] = [br.x, br.y]; acc.push(k); last = k; rientrata = true; miss = 0; kR = k; }
+        else if (++attesa > 6) break;
+        continue;
+      }
+      var nd = rientrata ? acc.filter(function (j) { return j >= kR; }).length : 99;
+      var bb = blob(k, pr[0], pr[1], 18, rientrata && nd < 4 ? 15 : 10);
+      var gd = bb ? Math.hypot(bb.x - pv(fx, tk(k)), bb.y - pv(fy, tk(k))) : 1e9;
+      var ok = bb && bb.dd <= (nd < 4 ? 14 : 8) && (rientrata || gd <= 12 + 2 * Math.max(0, k - kmax)) && taglia(bb.a) && bb.el <= 1.8;
+      if (it.log) it.log.push([+tk(k).toFixed(3), bb && [+bb.dd.toFixed(1), bb.a, +bb.el.toFixed(2)], Math.round(gd), !!ok, Math.round(pr[0]), Math.round(pr[1])]);
+      if (ok) { on[k] = [bb.x, bb.y]; acc.push(k); last = k; miss = 0; ar.push(bb.a); a0 = mediana(ar.slice(-10)); } else miss++;   /* la palla cambia grandezza: tengo quella degli ultimi punti */
+    }
+    /* dopo il rientro: se la palla cambia direzione (tocco del muro/mano) taglio li' */
+    var pts = acc.filter(function (j) { return j <= last && j >= kR; }).slice(-14), cmin = 3;
+    function sse(kk, grav) {
+      var T = kk.map(tk), X = kk.map(function (j) { return on[j][0]; }), Y = kk.map(function (j, q) { return on[j][1] - (grav ? g2 * T[q] * T[q] : 0); });
+      var a = fit1(T, X), b = fit1(T, Y), e = 0; for (var q = 0; q < T.length; q++) e += Math.pow(a[0] + a[1] * T[q] - X[q], 2) + Math.pow(b[0] + b[1] * T[q] - Y[q], 2); return e;
+    }
+    if (rientrata && pts.length >= cmin + 3) {
+      var tutto = sse(pts, true), bc = null;
+      for (var c = cmin; c < pts.length - 1; c++) { var e = sse(pts.slice(0, c), true) + (pts.length - c >= 2 ? sse(pts.slice(c), false) : 0); if (!bc || e < bc.e) bc = { c: c, e: e }; }
+      if (bc && tutto > 4 * pts.length && bc.e < 0.35 * tutto) { last = pts[bc.c - 1]; acc = acc.filter(function (j) { return j <= last; }); }
+    }
+    var tc = tk(last) + 0.5 / FPS, P = pred(local(acc), tc);
+    if (progress) progress(1);
+    return { t: t0 + tc, u: P[0], v: P[1], rientrata: rientrata, uscita: fuori };
+  }
+  window.AlzColpo = { trova: trova };
 })();
 
   /* ---------- Traiettorie alzata: tempo dal tocco della palleggiatrice al tocco dell'attaccante, misurato sul video delle azioni della lista ---------- */
@@ -3034,12 +3347,12 @@ var FastMon = (function () {
     function openSum() {
       var L = measured(); if (!L.length) { toast('Non ci sono ancora tempi misurati.'); return; }
       var all = L.map(function (r) { return r.it.D; }), mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }, by = {};
-      L.forEach(function (r) { var k = pl(r.q); (by[k] = by[k] || []).push(r.it.D); });
+      var byH = {}; L.forEach(function (r) { var k = pl(r.q); (by[k] = by[k] || []).push(r.it.D); if (r.it.h != null && !hStrana(r.it)) (byH[k] = byH[k] || []).push(r.it.h); });
       var h = '<p style="color:#9DB6BC;margin:6px 0 12px">' + L.length + ' alzate misurate · media <b style="color:#4dff8a">' + f2(mean(all)) + '</b> · minimo ' + f2(Math.min.apply(null, all)) + ' · massimo ' + f2(Math.max.apply(null, all)) + '</p>';
-      h += '<h3 style="margin:10px 0 4px">Per giocatrice</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:#9DB6BC"><th>Giocatrice</th><th>Alzate</th><th>Media</th><th>Min</th><th>Max</th></tr>';
-      Object.keys(by).sort().forEach(function (k) { var a = by[k]; h += '<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>' + esc(k) + '</td><td>' + a.length + '</td><td><b>' + f2(mean(a)) + '</b></td><td>' + f2(Math.min.apply(null, a)) + '</td><td>' + f2(Math.max.apply(null, a)) + '</td></tr>'; });
-      h += '</table><h3 style="margin:14px 0 4px">Una per una</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:#9DB6BC"><th>#</th><th>Giocatrice</th><th>Set</th><th>Rot.</th><th>Codice</th><th>Tempo</th><th>Curva</th></tr>';
-      L.forEach(function (r, n) { h += '<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>' + (n + 1) + '</td><td>' + esc(pl(r.q)) + '</td><td>' + esc(r.q.set) + '</td><td>P' + esc(r.q.rot) + '</td><td>' + esc(r.q.code) + '</td><td><b>' + f2(r.it.D) + '</b></td><td>' + (r.it.auto ? 'automatica' : r.it.est ? 'stimata' : 'seguita') + '</td></tr>'; });
+      h += '<h3 style="margin:10px 0 4px">Per giocatrice</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:#9DB6BC"><th>Giocatrice</th><th>Alzate</th><th>Media</th><th>Min</th><th>Max</th><th>Altezza colpo media</th></tr>';
+      Object.keys(by).sort().forEach(function (k) { var a = by[k]; h += '<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>' + esc(k) + '</td><td>' + a.length + '</td><td><b>' + f2(mean(a)) + '</b></td><td>' + f2(Math.min.apply(null, a)) + '</td><td>' + f2(Math.max.apply(null, a)) + '</td><td>' + (byH[k] ? (mean(byH[k]).toFixed(2).replace('.', ',') + ' m (' + byH[k].length + ')') : '') + '</td></tr>'; });
+      h += '</table><h3 style="margin:14px 0 4px">Una per una</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:#9DB6BC"><th>#</th><th>Giocatrice</th><th>Avversaria</th><th>Set</th><th>Rot.</th><th>Codice</th><th>Tempo</th><th>Altezza colpo</th><th>Curva</th></tr>';
+      L.forEach(function (r, n) { h += '<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>' + (n + 1) + '</td><td>' + esc(pl(r.q)) + '</td><td>' + esc(opp(r.q)) + '</td><td>' + esc(r.q.set) + '</td><td>P' + esc(r.q.rot) + '</td><td>' + esc(r.q.code) + '</td><td><b>' + f2(r.it.D) + '</b></td><td>' + hTxt(r.it) + (hStrana(r.it) ? ' ?' : '') + '</td><td>' + (r.it.auto ? 'automatica' : r.it.est ? 'stimata' : 'seguita') + '</td></tr>'; });
       $('alzsum-body').innerHTML = h + '</table>'; $('alzsum').hidden = false;
     }
     $('alz-sum').onclick = openSum; $('alzsum-x').onclick = function () { $('alzsum').hidden = true; };
@@ -3077,7 +3390,7 @@ var FastMon = (function () {
         var push = async function () { var vf = new VideoFrame(cv, { timestamp: Math.round(nf * 1e6 / FR), duration: Math.round(1e6 / FR) }); enc.encode(vf, { keyFrame: nf % 30 === 0 }); vf.close(); nf++; while (enc.encodeQueueSize > 6) await new Promise(function (r) { setTimeout(r, 5); }); };
         var listaBasso = function (ctx, W, H, prev, L, curR) {
           var it2 = prev.slice(); if (curR) it2.push(curR); if (!it2.length) return;
-          ctx.font = 'bold 24px system-ui'; var items = it2.map(function (o) { var k = L.indexOf(o) + 1, tx = k + '. ' + pl(o.q).slice(0, 18) + '  ' + f2(o.it.D); return { tx: tx, w: ctx.measureText(tx).width + 44, col: colOn() ? colT(o.it.D) : (o === curR ? '#14d255' : 'rgba(255,255,255,.8)') }; });
+          ctx.font = 'bold 24px system-ui'; var items = it2.map(function (o) { var k = L.indexOf(o) + 1, tx = k + '. ' + pl(o.q).slice(0, 18) + '  ' + f2(o.it.D) + (vidH(o.it) ? ' · ' + hTxt(o.it) : ''); return { tx: tx, w: ctx.measureText(tx).width + 44, col: colOn() ? colT(o.it.D) : (o === curR ? '#14d255' : 'rgba(255,255,255,.8)') }; });
           var rows = [[]], rw = 24; items.forEach(function (x) { if (rw + x.w > W - 24 && rows[rows.length - 1].length) { rows.push([]); rw = 24; } rows[rows.length - 1].push(x); rw += x.w; });
           rows = rows.slice(-3); var bh = rows.length * 38 + 14, y0 = H - bh; ctx.fillStyle = 'rgba(10,25,35,.78)'; ctx.fillRect(0, y0, W, bh);
           rows.forEach(function (rr, ri) { var x = 24, y = y0 + 12 + ri * 38; rr.forEach(function (it3) { ctx.fillStyle = it3.col; ctx.fillRect(x, y + 11, 26, 8); ctx.fillStyle = '#fff'; ctx.fillText(it3.tx, x + 34, y + 24); x += it3.w; }); });
@@ -3085,14 +3398,15 @@ var FastMon = (function () {
         var badge = function (txt, col) { ctx.font = 'bold 40px system-ui'; var w = ctx.measureText(txt).width + 36; ctx.fillStyle = 'rgba(10,25,35,.78)'; ctx.fillRect(24, 22, w, 64); ctx.fillStyle = col || '#fff'; ctx.fillText(txt, 42, 68); };
         for (var n = 0; n < L.length && !err; n++) {
           var r = L[n], it = r.it, myv = (videoFor(r.q) || {}).url; $('alz-msg').textContent = 'Creo il video: alzata ' + (n + 1) + ' di ' + L.length + '…'; prog(n / (L.length + 1));
-          select(r.i, false); await waitReady(r.q); var sc = W / vid.videoWidth, st = Math.max(0, it.t0 - 0.4), en = it.t0 + it.D + 0.35, prev = L.slice(0, n).filter(function (o) { return (videoFor(o.q) || {}).url === myv; }), stp = rate / FR;
-          var fr = async function (t, hold) { await seekP(t); ctx.drawImage(vid, 0, 0, W, H); prev.forEach(function (o) { drawTrace(ctx, o.it, o.it.D, sc, colOn() ? colT(o.it.D) : 'rgba(255,255,255,.7)', 5); }); listaBasso(ctx, W, H, prev, L, tau >= 0 && hold ? r : null); var tau = t - it.t0; if (tau >= 0) { var cl = colOn() ? colT(it.D) : '#14d255'; drawTrace(ctx, it, tau, sc, cl, 9); var q = Math.min(tau, it.D); ctx.strokeStyle = cl; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(pv(it.fx, q) * sc, pv(it.fy, q) * sc, 20, 0, 7); ctx.stroke(); } var el = Math.max(0, Math.min(tau, it.D)); badge('Alzata ' + (n + 1) + ' · ' + pl(r.q) + (tau >= 0 ? ' · ' + f2(hold ? it.D : el) : ''), tau >= 0 ? '#4dff8a' : '#fff'); };
+          select(r.i, false); await waitReady(r.q); var sc = W / vid.videoWidth, hOk = vidH(it), tFer = hOk ? it.colpo.t : it.t0 + it.D, st = Math.max(0, it.t0 - 0.4), en = Math.max(it.t0 + it.D, tFer) + 0.35, prev = L.slice(0, n).filter(function (o) { return (videoFor(o.q) || {}).url === myv; }), stp = rate / FR;
+          var fr = async function (t, hold) { await seekP(t); ctx.drawImage(vid, 0, 0, W, H); prev.forEach(function (o) { drawTrace(ctx, o.it, o.it.D, sc, colOn() ? colT(o.it.D) : 'rgba(255,255,255,.7)', 5); }); listaBasso(ctx, W, H, prev, L, tau >= 0 && hold ? r : null); var tau = t - it.t0; if (tau >= 0) { var cl = colOn() ? colT(it.D) : '#14d255'; drawTrace(ctx, it, tau, sc, cl, 9); var q = Math.min(tau, it.D); if (!(hold && hOk)) { ctx.strokeStyle = cl; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(pv(it.fx, q) * sc, pv(it.fy, q) * sc, 20, 0, 7); ctx.stroke(); } } var el = Math.max(0, Math.min(tau, it.D)); if (hold && hOk) disegnaColpo(ctx, r, sc); badge('Alzata ' + (n + 1) + ' · ' + pl(r.q) + (tau >= 0 ? ' · ' + f2(hold ? it.D : el) : '') + (hold && hOk ? ' · colpo ' + hTxt(it) : ''), tau >= 0 ? '#4dff8a' : '#fff'); };
           for (var t = st; t <= en; t += stp) { await fr(t, false); await push(); }
-          await fr(it.t0 + it.D, true); for (var h = 0; h < 36; h++) await push();
+          await fr(tFer, true); for (var h = 0; h < (hOk ? 60 : 36); h++) await push();
         }
-        var pages = Math.ceil(L.length / 10); for (var pg = 0; pg < pages; pg++) { ctx.fillStyle = '#0f2430'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.font = 'bold 44px system-ui'; ctx.fillText('Tempi delle alzate' + (pages > 1 ? ' (' + (pg + 1) + '/' + pages + ')' : ''), 60, 80); ctx.font = '28px system-ui';
-          L.slice(pg * 10, pg * 10 + 10).forEach(function (o, k) { var y = 140 + k * 46; ctx.fillStyle = '#9fe9b8'; ctx.fillText((pg * 10 + k + 1) + '. ' + pl(o.q).slice(0, 28), 60, y); ctx.fillStyle = '#fff'; ctx.fillText(f2(o.it.D), 560, y); });
-          if (pg === pages - 1) { var sum = 0, ds = L.map(function (o) { return o.it.D; }); ds.forEach(function (x) { sum += x; }); ctx.fillStyle = '#4dff8a'; ctx.font = 'bold 38px system-ui'; ctx.fillText('Media ' + f2(sum / L.length), 760, 160); ctx.fillStyle = '#9fb0bf'; ctx.font = '26px system-ui'; ctx.fillText(L.length + ' alzate', 760, 205); ctx.fillText('min ' + f2(Math.min.apply(null, ds)) + ' · max ' + f2(Math.max.apply(null, ds)), 760, 245); }
+        var pages = Math.ceil(L.length / 16), RH = L.length > 10 ? 33 : 46, RF = L.length > 10 ? '24px system-ui' : '28px system-ui'; for (var pg = 0; pg < pages; pg++) { ctx.fillStyle = '#0f2430'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.font = 'bold 44px system-ui'; ctx.fillText((L.some(function (o) { return vidH(o.it); }) ? 'Tempi delle alzate e altezza del colpo' : 'Tempi delle alzate') + (pages > 1 ? ' (' + (pg + 1) + '/' + pages + ')' : ''), 60, 80); ctx.font = RF;
+          L.slice(pg * 16, pg * 16 + 16).forEach(function (o, k) { var y = 140 + k * RH, nm = (pg * 16 + k + 1) + '. ' + pl(o.q); while (nm.length > 6 && ctx.measureText(nm).width > 330) nm = nm.slice(0, -1); ctx.fillStyle = '#9fe9b8'; ctx.fillText(nm, 60, y); ctx.fillStyle = '#9fb0bf'; ctx.fillText('vs ' + opp(o.q), 404, y); ctx.fillStyle = '#fff'; ctx.fillText(f2(o.it.D), 520, y); if (vidH(o.it)) { ctx.fillStyle = '#ffd76a'; ctx.fillText(hTxt(o.it), 660, y); } });
+          if (pg === pages - 1) { var sum = 0, ds = L.map(function (o) { return o.it.D; }); ds.forEach(function (x) { sum += x; }); ctx.fillStyle = '#4dff8a'; ctx.font = 'bold 38px system-ui'; ctx.fillText('Media ' + f2(sum / L.length), 860, 160); ctx.fillStyle = '#9fb0bf'; ctx.font = '26px system-ui'; ctx.fillText(L.length + ' alzate', 860, 205); ctx.fillText('min ' + f2(Math.min.apply(null, ds)) + ' · max ' + f2(Math.max.apply(null, ds)), 860, 245);
+            var hs = L.filter(function (o) { return vidH(o.it); }).map(function (o) { return o.it.h; }); if (hs.length) { var sh = 0; hs.forEach(function (x) { sh += x; }); ctx.fillStyle = '#ffd76a'; ctx.font = 'bold 38px system-ui'; ctx.fillText('Colpo medio ' + (sh / hs.length).toFixed(2).replace('.', ',') + ' m', 860, 320); ctx.fillStyle = '#9fb0bf'; ctx.font = '26px system-ui'; ctx.fillText('altezza della palla su ' + hs.length + ' attacchi', 860, 365); ctx.fillText('min ' + Math.min.apply(null, hs).toFixed(2).replace('.', ',') + ' · max ' + Math.max.apply(null, hs).toFixed(2).replace('.', ',') + ' m', 860, 405); } }
           for (h = 0; h < 90; h++) await push(); }
         await enc.flush(); if (err) throw err; if (!desc) throw new Error('descrizione video mancante');
         var blob = mp4Mux(samples, desc, W, H, FR), l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'alzate_traiettorie.mp4'; document.body.appendChild(l); l.click(); setTimeout(function () { l.remove(); }, 500);
@@ -3141,7 +3455,9 @@ var FastMon = (function () {
       msg('Preparo il riconoscimento della palla (solo la prima volta, qualche secondo)…');
       AI = await window.AlzAI.create(null); return AI;
     }
-    async function aiTrack(c) { var ai = await getAI(); return ai.track(vid, c.t, seekP, function (f) { prog(0.05 + 0.9 * f); }); }
+    /* primo tempo (codice AQ: es. *10AQ#C1): alzata corta, cercata con regole apposta */
+    function primoTempo(c) { return String((c && c.code) || '').charAt(4) === 'Q'; }
+    async function aiTrack(c) { var ai = await getAI(); return ai.track(vid, c.t, seekP, function (f) { prog(0.05 + 0.9 * f); }, primoTempo(c)); }
     function nextIncBtn() { var nb = $('alz-nextinc'); if (nb) nb.style.display = INC.length ? '' : 'none'; }
     /* ---- colori in base al tempo di alzata ---- */
     var FASCE = [[0.90, '#2f80ed', 'fino a 0,90 s'], [1.10, '#14d255', '0,90–1,10 s'], [1.30, '#ffb300', '1,10–1,30 s'], [99, '#ff5252', 'oltre 1,30 s']];
@@ -3173,10 +3489,10 @@ var FastMon = (function () {
         '<a href="#" data-act="all" onclick="return false">spunta tutte</a><a href="#" data-act="none" onclick="return false">togli tutte</a>' +
         '<label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="alz-colchk"' + (COL ? ' checked' : '') + '> colori per tempo</label>' + (COL ? '<span>' + leg + '</span>' : '') + '</div>';
       if (L.length) {
-        h += '<div style="max-height:240px;overflow:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;opacity:.7"><th></th><th>#</th><th>Giocatrice</th><th>Set</th><th>Codice</th><th>Tempo</th><th></th></tr>';
+        h += '<div style="max-height:240px;overflow:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;opacity:.7"><th></th><th>#</th><th>Giocatrice</th><th>Avv.</th><th>Set</th><th>Codice</th><th>Tempo</th><th>Altezza colpo</th><th></th></tr>';
         L.forEach(function (o, n) { var it = o.it, k = key(o.q), sel = it.sel !== false;
-          h += '<tr data-i="' + o.i + '" style="cursor:pointer;border-top:1px solid rgba(127,127,127,.25)' + (o.i === cur ? ';background:rgba(47,128,237,.15)' : '') + '"><td><input type="checkbox" class="alz-sel" data-k="' + esc2(k) + '"' + (sel ? ' checked' : '') + '></td><td>' + (n + 1) + '</td><td>' + esc2(pl(o.q)) + '</td><td>' + esc2(o.q.set) + '</td><td>' + esc2(o.q.code) + '</td>' +
-            '<td><b style="display:inline-block;min-width:58px;padding:1px 8px;border-radius:999px;color:#fff;background:' + (COL ? colT(it.D) : '#2b3a44') + '">' + f2(it.D) + '</b></td><td style="opacity:.7">' + (it.ck ? (it.corr ? 'corretta' : 'a mano') : 'automatica') + '</td></tr>'; });
+          h += '<tr data-i="' + o.i + '" style="cursor:pointer;border-top:1px solid rgba(127,127,127,.25)' + (o.i === cur ? ';background:rgba(47,128,237,.15)' : '') + '"><td><input type="checkbox" class="alz-sel" data-k="' + esc2(k) + '"' + (sel ? ' checked' : '') + '></td><td>' + (n + 1) + '</td><td>' + esc2(pl(o.q)) + '</td><td>' + esc2(opp(o.q)) + '</td><td>' + esc2(o.q.set) + '</td><td>' + esc2(o.q.code) + '</td>' +
+            '<td><b style="display:inline-block;min-width:58px;padding:1px 8px;border-radius:999px;color:#fff;background:' + (COL ? colT(it.D) : '#2b3a44') + '">' + f2(it.D) + '</b></td><td' + (hStrana(it) ? ' style="color:#ffb300" title="altezza fuori dal normale: controlla"' : '') + '>' + hTxt(it) + (hStrana(it) ? ' ?' : '') + '</td><td style="opacity:.7">' + (it.ck ? (it.corr ? 'corretta' : 'a mano') : 'automatica') + '</td></tr>'; });
         h += '</table></div>';
       } else h += '<div style="opacity:.7;margin-top:6px">Ancora nessuna alzata misurata: premi «Calcola tutte».</div>';
       box.innerHTML = h;
@@ -3195,10 +3511,10 @@ var FastMon = (function () {
     /* quando non fidarsi: allora chiede all'utente */
     function incerta(r) {
       if (!r) return 'non ho trovato la palla';
-      if (r.hits < 0.8 * r.vis) return 'ho visto la palla solo in ' + r.hits + ' fotogrammi su ' + r.vis;
+      if (r.hits < (r.veloce ? 0.7 : 0.8) * r.vis) return 'ho visto la palla solo in ' + r.hits + ' fotogrammi su ' + r.vis;
       if (r.vis < 0.6 * r.of) return 'la palla resta fuori dall\'inquadratura per gran parte del volo';
-      if (r.D < 0.5 || r.D > 2.2) return 'tempo di alzata insolito (' + f2(r.D) + ')';
-      if (Math.abs(r.fx[1]) * r.D < 60) return 'la palla non si sposta di lato';
+      if (r.veloce ? (r.D < 0.25 || r.D > 0.8) : (r.D < 0.5 || r.D > 2.2)) return 'tempo di alzata insolito (' + f2(r.D) + ')';
+      if (!r.veloce && Math.abs(r.fx[1]) * r.D < 60) return 'la palla non si sposta di lato';
       return null;
     }
     (function () {
@@ -3228,16 +3544,200 @@ var FastMon = (function () {
         else msg(tx + ' Nessuna incerta.');
       };
     })();
+    /* ===== altezza della palla al colpo d'attacco =====
+       1) «Calibra campo»: 8 clic su punti noti del campo e della rete (una volta per video) -> posizione della telecamera
+       2) «Calcola altezze»: per ogni alzata misurata trova il momento preciso del colpo (AlzColpo) e calcola l'altezza
+          della palla nel piano verticale a 0,5 m dalla rete (1 m per le palle alte) dalla parte dell'attaccante.
+       Il lato dell'attaccante (vicino o lontano dalla telecamera) lo ricavo da solo: zona di attacco dello scout (4 / 2)
+       confrontata con il punto del colpo a sinistra o a destra nel video, set per set. */
+    var CAL = {}; try { CAL = JSON.parse(localStorage.getItem('alz_cal_v1') || '{}') || {}; } catch (e) { CAL = {}; }
+    function saveCal() { try { localStorage.setItem('alz_cal_v1', JSON.stringify(CAL)); } catch (e) { } }
+    function vkey(c) { var v = c && videoFor(c); return v ? (v.name || v.url) : ''; }
+    var PASSI = [
+      ['l\'angolo del campo VICINO alla telecamera, a SINISTRA (linea di fondo con linea laterale)', [-4.5, -9, 0]],
+      ['l\'angolo del campo VICINO alla telecamera, a DESTRA', [4.5, -9, 0]],
+      ['la linea dei 3 metri VICINA con la linea laterale SINISTRA', [-4.5, -3, 0]],
+      ['la linea dei 3 metri VICINA con la linea laterale DESTRA', [4.5, -3, 0]],
+      ['la linea centrale (sotto la rete) con la linea laterale SINISTRA', [-4.5, 0, 0]],
+      ['la linea centrale (sotto la rete) con la linea laterale DESTRA', [4.5, 0, 0]],
+      ['il bordo ALTO della rete sopra la linea laterale SINISTRA (dove parte l\'antenna)', [-4.5, 0, 2.24]],
+      ['il bordo ALTO della rete sopra la linea laterale DESTRA (dove parte l\'antenna)', [4.5, 0, 2.24]]
+    ];
+    var CALM = null, CALSHOW = 0;
+    function calOf(c) { var k = vkey(c), o = k && CAL[k]; if (!o || !o.pts) return null; if (!o._c) { try { o._c = AlzCal.calibra(o.pts, o.W, o.H); } catch (e) { return null; } } return o._c; }
+    function calMsg() {
+      if (!CALM) return; var i = CALM.i;
+      msg('Calibrazione campo, punto ' + (i + 1) + ' di ' + PASSI.length + ': clicca ' + PASSI[i][0] + '. Usa la lente per essere preciso. Se il punto è coperto premi «Salta».');
+      $('alz-calbox').hidden = false;
+    }
+    function calStart() {
+      var c = queue[cur]; if (!c || !vid.videoWidth) { toast('Prima scegli un\'azione con il video collegato.'); return; }
+      if (busy) return; vid.pause(); CALM = { i: 0, pts: [], k: vkey(c) }; calMsg(); draw();
+    }
+    function calEnd(ok) {
+      $('alz-calbox').hidden = true; var M = CALM; CALM = null;
+      if (!ok) { msg('Calibrazione annullata.'); draw(); return; }
+      var pav = M.pts.filter(function (q) { return q.w[2] === 0; });
+      if (M.pts.length < 6 || pav.length < 4) { msg('Servono almeno 6 punti (di cui 4 sul pavimento): rifai la calibrazione.', true); draw(); return; }
+      var cal; try { cal = AlzCal.calibra(M.pts, vid.videoWidth, vid.videoHeight); } catch (e) { msg('Calibrazione non riuscita: ' + (e.message || e), true); draw(); return; }
+      var sc = vid.videoWidth / 1280;
+      if (cal.errMax > 12 * sc) { msg('I punti non tornano tra loro (un clic è lontano ' + Math.round(cal.errMax / sc) + ' px dal suo posto): rifai la calibrazione cliccando con la lente.', true); draw(); return; }
+      CAL[M.k] = { pts: M.pts, W: vid.videoWidth, H: vid.videoHeight, quando: Date.now() }; saveCal();
+      CALSHOW = Date.now() + 15000; draw(); setTimeout(draw, 15100);
+      msg('Campo calibrato (errore medio ' + (cal.errMedio / sc).toFixed(1) + ' px). Controlla che le linee disegnate stiano sulle linee vere del campo. Ora premi «Calcola altezze».');
+      altBtn();
+    }
+    function calClick(p) {
+      if (!CALM) return false;
+      CALM.pts.push({ w: PASSI[CALM.i][1], p: [+p.x.toFixed(1), +p.y.toFixed(1)] }); CALM.i++;
+      if (CALM.i >= PASSI.length) calEnd(true); else { calMsg(); draw(); }
+      return true;
+    }
+    /* ---- lato dell'attaccante, set per set ---- */
+    function zonaLato(z) { return /[457]/.test(z) ? -1 : /[129]/.test(z) ? 1 : 0; }   /* -1 = sinistra dell'attaccante, +1 = destra */
+    function pezzo(q) { var s = +q.set, p = 0; if (s === 5) { var sc = String(q.score || '').split('-').map(Number); if (Math.max(sc[0] || 0, sc[1] || 0) >= 8) p = 1; } return s * 2 + p; }
+    function lati(L) {   /* per ogni (video, pezzo di set): true se la squadra di casa e' nella meta' vicina alla telecamera */
+      var V = {};
+      L.forEach(function (o) {
+        var it = o.it, z = zonaLato(o.q.startZ || String(o.q.code || '').charAt(9)), cal = calOf(o.q); if (!it.colpo || !z || !cal) return;
+        var X = (AlzCal.punto(cal, it.colpo.u, it.colpo.v, 0) || [0])[0]; if (Math.abs(X) < 1) return;
+        var vicino = (z < 0) === (X < 0);   /* chi attacca verso la rete dando le spalle alla telecamera ha la sua sinistra a sinistra nel video */
+        var casaVicina = o.q.side === 'H' ? vicino : !vicino, k = vkey(o.q) + '|' + pezzo(o.q);
+        V[k] = (V[k] || 0) + (casaVicina ? 1 : -1);
+      });
+      return V;
+    }
+    function latoCasa(V, q) {   /* +1 casa vicina, -1 lontana, 0 non so */
+      var v = vkey(q), p = pezzo(q), k = v + '|' + p; if (V[k]) return V[k] > 0 ? 1 : -1;
+      var s = +q.set, alt = [[s - 1, -1], [s + 1, -1], [s - 2, 1], [s + 2, 1]];   /* i set si alternano */
+      for (var i = 0; i < alt.length; i++) { var x = V[v + '|' + (alt[i][0] * 2)]; if (alt[i][0] !== 5 && x) return (x > 0 ? 1 : -1) * alt[i][1]; }
+      return 0;
+    }
+    function calcolaH() {
+      var L = measured(), V = lati(L);
+      L.forEach(function (o) {
+        var it = o.it, cal = calOf(o.q); if (!it.colpo || !cal) { delete it.h; return; }
+        var lc = latoCasa(V, o.q), vic = lc === 0 ? 0 : ((o.q.side === 'H') === (lc > 0) ? -1 : 1), dist = o.q.type === 'H' ? 1.0 : 0.5;
+        var z = AlzCal.altezza(cal, it.colpo.u, it.colpo.v, vic * dist);
+        it.h = z == null ? null : +z.toFixed(2); it.hLato = vic;
+      });
+      save();
+    }
+    function hTxt(it) { return it && it.h != null ? it.h.toFixed(2).replace('.', ',') + ' m' : ''; }
+    function hStrana(it) { return it && it.h != null && (it.h < 2.1 || it.h > 3.6); }
+    function vidH(it) { return !!(it && it.colpo && it.h != null && !hStrana(it)); }   /* nel video scaricato solo le altezze credibili */
+    function disegnaColpo(ctx, r, sc) {   /* fermo immagine sul colpo: cerchio sulla palla, linea fino al pavimento e misura */
+      var it = r.it, cal = calOf(r.q), u = it.colpo.u * sc, v = it.colpo.v * sc, f = null;
+      if (cal) { var P = AlzCal.punto(cal, it.colpo.u, it.colpo.v, (it.hLato || 0) * (r.q.type === 'H' ? 1 : 0.5)); if (P) { var g = AlzCal.proietta(cal, [P[0], P[1], 0]); f = [g[0] * sc, g[1] * sc]; } }
+      ctx.save(); ctx.lineCap = 'round';
+      if (f) { ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = 9; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(u, v + 22); ctx.lineTo(f[0], f[1]); ctx.stroke();
+        ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 5; ctx.setLineDash([16, 10]); ctx.beginPath(); ctx.moveTo(u, v + 22); ctx.lineTo(f[0], f[1]); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.ellipse(f[0], f[1], 22, 8, 0, 0, 7); ctx.fill(); }
+      var tc = it.colpo.t - it.t0; if (tc > it.D + 0.01) {   /* la curva finisce prima del colpo: la prolungo fino alla palla */
+        ctx.strokeStyle = colOn() ? colT(it.D) : '#14d255'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(pv(it.fx, it.D) * sc, pv(it.fy, it.D) * sc);
+        for (var t = it.D + 0.02; t < tc; t += 0.02) { var a = (t - it.D) / (tc - it.D); ctx.lineTo((pv(it.fx, t) * (1 - a) + it.colpo.u * a) * sc, (pv(it.fy, t) * (1 - a) + it.colpo.v * a) * sc); }
+        ctx.lineTo(u, v); ctx.stroke(); }
+      ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(u, v, 22, 0, 7); ctx.stroke();
+      ctx.font = 'bold 46px system-ui'; var tx = hTxt(it), w = ctx.measureText(tx).width, bx = u + 34, by = (f ? (v + f[1]) / 2 : v) - 32; if (bx + w + 28 > ctx.canvas.width) bx = u - 34 - w - 28;
+      ctx.fillStyle = 'rgba(10,25,35,.85)'; ctx.fillRect(bx, by, w + 28, 64); ctx.fillStyle = '#ffd76a'; ctx.fillText(tx, bx + 14, by + 48);
+      ctx.restore();
+    }
+    function altBtn() { var b = $('alz-h'); if (b) b.title = 'Trova il momento del colpo e calcola l\'altezza della palla per tutte le alzate misurate (serve la calibrazione del campo).'; }
+    async function calcolaAltezze(bt) {
+      if (exporting) return; if (busy) { STOP = true; return; }
+      var L = measured(); if (!L.length) { toast('Prima misura le alzate (per esempio con «Calcola tutte»).'); return; }
+      var senza = {}; L.forEach(function (o) { if (!calOf(o.q)) senza[vkey(o.q)] = 1; });
+      var todo = L.filter(function (o) { return calOf(o.q) && !(o.it.colpo && o.it.colpo.d === o.it.D && o.it.colpo.t0 === o.it.t0); });
+      if (!todo.length && Object.keys(senza).length) { toast('Prima calibra il campo con «Calibra campo» (una volta per ogni video).'); return; }
+      busy = true; STOP = false; bt.textContent = 'Ferma'; var ok = 0;
+      for (var n = 0; n < todo.length && !STOP; n++) {
+        var o = todo[n], it = o.it; await select(o.i, false); await waitReady(o.q);
+        msg('Altezza del colpo: azione ' + (n + 1) + ' di ' + todo.length + '…'); prog(n / todo.length);
+        var s = 1280 / (vid.videoWidth || 1280);
+        try {
+          var r = await AlzColpo.trova(vid, seekP, { t0: it.t0, D: it.D, fx: it.fx.map(function (a) { return a * s; }), fy: it.fy.map(function (a) { return a * s; }) }, function (f) { prog((n + f) / todo.length); });
+          if (r) { it.colpo = { t: +r.t.toFixed(4), u: +(r.u / s).toFixed(1), v: +(r.v / s).toFixed(1), d: it.D, t0: it.t0, rientrata: r.rientrata }; ok++; }
+        } catch (e) { }
+        save();
+      }
+      calcolaH(); prog(null); busy = false; bt.textContent = 'Calcola altezze';
+      var L2 = measured().filter(function (o) { return o.it.h != null; }), strane = L2.filter(function (o) { return hStrana(o.it); }).length;
+      msg('Altezze calcolate: ' + L2.length + (STOP ? ' (fermato)' : '') + '.' + (strane ? ' ' + strane + ' fuori dal normale (segnate con ?): controllale.' : '') + (Object.keys(senza).length ? ' Video senza calibrazione: ' + Object.keys(senza).length + '.' : ''));
+      draw(); stats();
+    }
+    (function () {
+      var ref = $('alz-nextinc') || $('alz-autoall'); if (!ref) return;
+      var b1 = document.createElement('button'); b1.id = 'alz-cal'; b1.type = 'button'; b1.textContent = 'Calibra campo'; b1.className = ref.className;
+      b1.title = 'Una volta per ogni video: 8 clic su angoli e linee del campo e sul bordo della rete. Serve per calcolare l\'altezza del colpo.';
+      var b2 = document.createElement('button'); b2.id = 'alz-h'; b2.type = 'button'; b2.textContent = 'Calcola altezze'; b2.className = ref.className;
+      ref.parentNode.insertBefore(b2, ref.nextSibling); ref.parentNode.insertBefore(b1, b2); altBtn();
+      var box = document.createElement('div'); box.id = 'alz-calbox'; box.hidden = true; box.style.cssText = 'display:flex;gap:8px;margin-top:6px';
+      box.innerHTML = '<button class="' + ref.className + '" type="button" id="alz-cal-skip">Salta questo punto</button><button class="' + ref.className + '" type="button" id="alz-cal-back">Indietro</button><button class="' + ref.className + '" type="button" id="alz-cal-stop">Annulla</button>';
+      var m0 = $('alz-msg'); m0.parentNode.insertBefore(box, m0.nextSibling);
+      b1.onclick = function () { if (CALM) calEnd(false); else calStart(); };
+      b2.onclick = function () { calcolaAltezze(b2); };
+      $('alz-cal-skip').onclick = function () { if (!CALM) return; CALM.i++; if (CALM.i >= PASSI.length) calEnd(true); else { calMsg(); draw(); } };
+      $('alz-cal-back').onclick = function () { if (!CALM || !CALM.i) return; CALM.i--; CALM.pts = CALM.pts.filter(function (q) { return q.w !== PASSI[CALM.i][1]; }); calMsg(); draw(); };
+      $('alz-cal-stop').onclick = function () { if (CALM) calEnd(false); };
+    })();
+    /* disegno: punti della calibrazione, linee del campo per controllo, punto e altezza del colpo */
+    var _draw1 = draw; draw = function (ping) {
+      _draw1(ping); if (!ON) return;
+      var b = box(), d = 2, ctx = ov.getContext('2d'), c = queue[cur]; function X(x) { return (x * b.sc + b.ox) * d; } function Y(y) { return (y * b.sc + b.oy) * d; }
+      if (CALM) {
+        ctx.font = '700 22px system-ui';
+        CALM.pts.forEach(function (q, i) { ctx.fillStyle = '#ffb300'; ctx.beginPath(); ctx.arc(X(q.p[0]), Y(q.p[1]), 7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(String(PASSI.map(function (z) { return z[1]; }).indexOf(q.w) + 1), X(q.p[0]) + 10, Y(q.p[1]) - 10); });
+        return;
+      }
+      var cal = c && calOf(c);
+      if (cal && Date.now() < CALSHOW) {
+        ctx.strokeStyle = 'rgba(255,179,0,.9)'; ctx.lineWidth = 3;
+        var seg = [[[-4.5, -9, 0], [4.5, -9, 0]], [[-4.5, -3, 0], [4.5, -3, 0]], [[-4.5, 0, 0], [4.5, 0, 0]], [[-4.5, 3, 0], [4.5, 3, 0]], [[-4.5, 9, 0], [4.5, 9, 0]], [[-4.5, -9, 0], [-4.5, 9, 0]], [[4.5, -9, 0], [4.5, 9, 0]], [[-4.5, 0, 2.24], [4.5, 0, 2.24]], [[-4.5, 0, 1.24], [4.5, 0, 1.24]], [[-4.5, 0, 0], [-4.5, 0, 3.04]], [[4.5, 0, 0], [4.5, 0, 3.04]]];
+        seg.forEach(function (sg) { ctx.beginPath(); for (var k = 0; k <= 20; k++) { var w = [0, 1, 2].map(function (j) { return sg[0][j] + (sg[1][j] - sg[0][j]) * k / 20; }), p = AlzCal.proietta(cal, w); if (k) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); } ctx.stroke(); });
+      }
+      var it = c && STORE[key(c)];
+      if (it && it.colpo && it.h != null) {   /* altezza sempre in alto a sinistra; il cerchio sulla palla solo vicino al momento del colpo */
+        ctx.font = '700 30px system-ui'; var tx = 'colpo ' + hTxt(it) + (hStrana(it) ? ' ?' : ''); ctx.fillStyle = hStrana(it) ? '#ffb300' : '#fff'; ctx.fillText(tx, 20, 84);
+        if (Math.abs(vid.currentTime - it.colpo.t) < 0.25) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(X(it.colpo.u), Y(it.colpo.v), 16, 0, 7); ctx.stroke(); }
+      }
+    };
+    vid.addEventListener('seeked', function () { if (ON && !busy) draw(); });
+    /* ===== impaginazione (computer, non a schermo intero): con Traiettorie alzata accese il pannello va in cima alla colonna di destra,
+       sopra l'elenco delle azioni; a sinistra restano fermi video e comandi. Lo stile sta nella sezione (CSS «Video sul computer»).
+       «Altri comandi» apre/chiude i pulsanti meno usati e la tabella delle alzate misurate. A schermo intero resta sotto il video. ===== */
+    (function () {
+      var bar = $('alzbar'), casa = document.createComment('alzbar'); if (!bar) return; bar.parentNode.insertBefore(casa, bar);
+      var row = bar.firstElementChild, more = document.createElement('button'), KC = 'alz_compatto';
+      more.id = 'alz-more'; more.type = 'button'; more.className = 'btn';
+      function compatto(v) {
+        bar.classList.toggle('compatto', v); more.textContent = v ? 'Altri comandi ▾' : 'Meno comandi ▴';
+        more.title = v ? 'Mostra tutti i comandi (calibra, altezze, riepilogo, scarica…) e la tabella delle alzate misurate' : 'Lascia solo i comandi principali';
+        try { localStorage.setItem(KC, v ? '1' : '0'); } catch (e) { }
+      }
+      more.onclick = function () { compatto(!bar.classList.contains('compatto')); };
+      if (row) row.appendChild(more);
+      var c0 = true; try { c0 = localStorage.getItem(KC) !== '0'; } catch (e) { }
+      compatto(c0);
+      var mq = window.matchMedia('(min-width: 900px)');
+      function posto() {
+        var br = document.querySelector('.browser'), destra = ON && mq.matches && !document.body.classList.contains('theater') && br;
+        if (destra && bar.parentNode !== br) br.insertBefore(bar, br.firstChild);
+        else if (!destra && bar.parentNode !== casa.parentNode) casa.parentNode.insertBefore(bar, casa.nextSibling);
+      }
+      var _setOn = setOn; setOn = function (v) { _setOn(v); posto(); };
+      new MutationObserver(posto).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      if (mq.addEventListener) mq.addEventListener('change', posto);
+    })();
     btn.addEventListener('click', function () { setOn(!ON); });
-    ov.addEventListener('click', function (ev) { var p = toVid(ev); if (!p.in || busy) return; vid.pause(); CLK.push({ t: vid.currentTime, x: p.x, y: p.y }); if (CLK.length > 20) CLK.shift(); draw(p); mark(); });
+    ov.addEventListener('click', function (ev) { var p = toVid(ev); if (!p.in || busy) return; if (CALM) { calClick(p); return; } vid.pause(); CLK.push({ t: vid.currentTime, x: p.x, y: p.y }); if (CLK.length > 20) CLK.shift(); draw(p); mark(); });
     ov.addEventListener('mousemove', function (ev) { var z = +$('alz-lens').value, p = toVid(ev); if (!ON || !z || !p.in || !vid.videoWidth) { lens.hidden = true; return; } var b = box(), sw = 200 / z / b.sc, c = lens.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 200, 200); c.drawImage(vid, p.x - sw / 2, p.y - sw / 2, sw, sw, 0, 0, 200, 200); c.strokeStyle = '#ffb300'; c.lineWidth = 2; c.beginPath(); c.moveTo(100, 84); c.lineTo(100, 116); c.moveTo(84, 100); c.lineTo(116, 100); c.stroke(); lens.hidden = false; lens.style.left = Math.min(innerWidth - 210, ev.clientX + 26) + 'px'; lens.style.top = Math.max(4, ev.clientY - 226) + 'px'; });
     ov.addEventListener('mouseleave', function () { lens.hidden = true; });
     $('alz-mark').onclick = mark; $('alz-next').onclick = function () { go(1); }; $('alz-prev').onclick = function () { go(-1); }; $('alz-play').onclick = playSlow;
     $('alz-all').onchange = function () { draw(); };
     $('alz-del').onclick = function () { var c = queue[cur]; if (c && STORE[key(c)]) { delete STORE[key(c)]; save(); draw(); stats(); msg('Misura eliminata.'); } };
     $('alz-csv').onclick = function () {
-      var rows = [['squadra', 'giocatore', 'set', 'rotazione', 'codice', 'secondo_scout', 'tempo_alzata_s', 'curva']];
-      queue.forEach(function (q) { var it = STORE[key(q)]; if (it && it.fx && it.sel !== false) rows.push([tc(q), pl(q), q.set, q.rot, q.code, (q.t || 0).toFixed(2), it.D.toFixed(3).replace('.', ','), it.est ? 'stimata' : 'seguita']); });
+      var rows = [['squadra', 'avversaria', 'giocatore', 'set', 'rotazione', 'codice', 'secondo_scout', 'tempo_alzata_s', 'curva', 'altezza_colpo_m']];
+      queue.forEach(function (q) { var it = STORE[key(q)]; if (it && it.fx && it.sel !== false) rows.push([tc(q), opp(q), pl(q), q.set, q.rot, q.code, (q.t || 0).toFixed(2), it.D.toFixed(3).replace('.', ','), it.est ? 'stimata' : 'seguita', it.h != null ? it.h.toFixed(2).replace('.', ',') : '']); });
       if (rows.length < 2) { toast('Non ci sono ancora tempi misurati.'); return; }
       var txt = '﻿' + rows.map(function (r) { return r.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'tempi_alzata.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     };
@@ -3275,9 +3775,11 @@ var FastMon = (function () {
       var src = vid.currentSrc || vid.getAttribute('src') || '';
       if (src && pv.src !== src) { pv.src = src; pv.addEventListener('loadedmetadata', function f() { pv.removeEventListener('loadedmetadata', f); sync(true); }); return; }
       if (pv.readyState < 1) return;
-      if (pv.playbackRate !== vid.playbackRate) pv.playbackRate = vid.playbackRate;
-      var d = Math.abs(pv.currentTime - vid.currentTime);
-      if (force || d > (vid.paused ? 0.05 : 0.35)) { try { pv.currentTime = vid.currentTime; } catch (e) {} }
+      if (vid.seeking) { if (!pv.paused) pv.pause(); return; }
+      var dd = vid.currentTime - pv.currentTime, d = Math.abs(dd), rr = vid.playbackRate;
+      if (!pv.seeking && d > (vid.paused ? 0.05 : force ? 0.15 : 1)) { try { pv.currentTime = vid.currentTime; } catch (e) {} }
+      else if (!vid.paused && d > 0.08) rr = rr * (dd > 0 ? 1.06 : 0.94);
+      if (pv.playbackRate !== rr) pv.playbackRate = rr;
       if (vid.paused && !pv.paused) pv.pause();
       if (!vid.paused && pv.paused) { var p = pv.play(); if (p && p.catch) p.catch(function () { pv.muted = true; var q = pv.play(); if (q && q.catch) q.catch(function () {}); hint('Fai clic su questo schermo per attivare il video e l’audio'); }); }
       setAudio();
@@ -3780,7 +4282,7 @@ var LAV = (function () {
       $('now-what').textContent = 'Scegli un’azione dalla lista: il video parte da solo.';
       $('now-tc').textContent = '00:00'; $('now-clip').textContent = ''; $('now-code').textContent = '';
       syncScore();
-      $('cm-start').textContent = '−' + S.pre + ' s'; $('cm-end').textContent = durText();
+      $('cm-start').textContent = preTxt(S.pre); $('cm-end').textContent = durText();
       return;
     }
     var c = queue[cur], bits = [SKILLS[c.skill]];
@@ -3828,7 +4330,7 @@ var LAV = (function () {
       barKey = key;
       var hit = Math.max(0, Math.min(100, 100 * (c.t - clip.start) / tot));
       $('trk-pre').style.width = hit + '%'; $('trk-hit').style.left = 'calc(' + hit + '% - 1px)';
-      $('cm-start').textContent = '−' + Math.round(c.t - clip.start) + ' s';
+      $('cm-start').textContent = preTxt(Math.round(c.t - clip.start));
       $('cm-hit').textContent = 'contatto ' + fmtTime(c.t);
       $('cm-end').textContent = '+' + Math.round(clip.end - c.t) + ' s';
       barPos = -1;
@@ -3851,9 +4353,26 @@ var LAV = (function () {
     draw(); radioRedraws.push(draw);
   }
   function updateSetSum() {
-    $('set-sum').textContent = (S.pre ? '−' + S.pre + ' s' : '0 s') + ' · ' + durText() + ' · ' + S.spd + '×';
+    $('set-sum').textContent = preTxt(S.pre) + ' · ' + durText() + ' · ' + S.spd + '×';
   }
   $('setbox').open = false;
+  /* computer: i filtri si chiudono in una riga (resta il riassunto di cosa cerchi), cosi' l'elenco delle azioni si vede subito */
+  (function () {
+    var fl = document.querySelector('.filters'); if (!fl) return;
+    var b = document.createElement('button'), KEY = 'reader-scout-video-filtri-aperti';
+    b.type = 'button'; b.id = 'f-tog'; b.className = 'btn small';
+    function set(open) {
+      fl.classList.toggle('fchiusi', !open); b.textContent = open ? '▴ Chiudi i filtri' : '▾ Filtri';
+      b.title = open ? 'Chiudi i filtri: l\'elenco delle azioni prende tutto lo spazio' : 'Apri i filtri (giocatrice, fondamentale, esito, set, zone, maschere…)';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
+    }
+    b.addEventListener('click', function () { var apri = fl.classList.contains('fchiusi'); set(apri); if (apri) fl.scrollTop = 0; });
+    var qs = $('q-sum'); if (qs) qs.addEventListener('click', function () { if (fl.classList.contains('fchiusi') && window.matchMedia('(min-width: 900px)').matches) set(true); });
+    fl.insertBefore(b, fl.firstChild);
+    var aperti = false; try { aperti = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    set(aperti);
+  })();
   function onSettingsChanged(restart) {
     saveSettings(); updateSetSum();
     if (cur >= 0) {
@@ -3861,7 +4380,7 @@ var LAV = (function () {
       if (restart && vid.getAttribute('src')) { vid.currentTime = clip.start; ended = false; }
     } else updateNow();
   }
-  radios($('ch-pre'), PRE_OPTS.map(function (n) { return { v: n, l: n === 0 ? '0' : '−' + n + ' s' }; }), function () { return S.pre; }, function (v) { S.pre = +v; onSettingsChanged(true); });
+  radios($('ch-pre'), PRE_OPTS.map(function (n) { return { v: n, l: n === 0 ? '0' : preTxt(n) }; }), function () { return S.pre; }, function (v) { S.pre = +v; onSettingsChanged(true); });
   radios($('ch-dur'), DUR_OPTS, function () { return S.dur; }, function (v) { S.dur = v; onSettingsChanged(false); });
   radios($('ch-spd'), SPD_OPTS.map(function (n) { return { v: n, l: n + '×' }; }), function () { return S.spd; }, function (v) { S.spd = +v; vid.playbackRate = S.spd; saveSettings(); updateSetSum(); });
   updateSetSum();
@@ -3885,15 +4404,21 @@ var LAV = (function () {
     $('need-name').textContent = ce ? (cam ? cam.name : 'Lo scout non indica nessun video') : '';
     $('empty-screen').hidden = !ce || Object.keys(ce.videos).length > 0;
   }
-  function attachFile(e, file, cam) {
+  /* sintesi di piu' partite: gli scout sono tanti ma il video e' uno solo. Un solo indirizzo per tutte, cosi' al cambio di partita il video non si ricarica e non torna indietro */
+  function synAttach(id, file) {
+    var l = LIB.filter(function (x) { return x.synth && x.synth === id; }), u = URL.createObjectURL(file);
+    l.forEach(function (x) { attachFile(x, file, neededCams(x)[0], u); });
+  }
+  function attachFile(e, file, cam, url) {
     if (e.videos[cam]) { try { URL.revokeObjectURL(e.videos[cam].url); } catch (x) {} if (vid.dataset.url === e.videos[cam].url) vid.dataset.url = ''; }
-    e.videos[cam] = { name: file.name, url: URL.createObjectURL(file), file: file };
+    e.videos[cam] = { name: file.name, url: url || URL.createObjectURL(file), file: file };
     updateVideoUI(); renderLib();
     if (cur >= 0 && queue[cur] && queue[cur].e === e) select(cur, false);
   }
   function handleVideoFile(file) {
     var e = pendingEntry || curEntry(); pendingEntry = null;
     if (!e) return;
+    if (e.synth) { synAttach(e.synth, file); return; }   /* il video della sintesi vale per tutte le sue partite */
     var cam = null;
     neededCams(e).forEach(function (k) { if (cam === null && e.M.cams[k] && e.M.cams[k].name.toLowerCase() === file.name.toLowerCase()) cam = k; });
     if (cam === null) {
@@ -4253,7 +4778,7 @@ var LAV = (function () {
     var zs = Object.keys(f.zs || {}), ze = Object.keys(f.ze || {}); if (zs.length) p.push('da z.' + zs.join(',')); if (ze.length) p.push('a z.' + ze.join(','));
     if (f.adv && f.adv.rules && f.adv.rules.length) p.push(f.adv.rules.length + (f.adv.rules.length === 1 ? ' criterio' : ' criteri') + ' (lettere)');
     else if (f.conds && f.conds.length) p.push(f.conds.length + (f.conds.length === 1 ? ' condizione' : ' condizioni'));
-    if (f.ask) p.push('chiede la giocatrice'); else if (f.pl) p.push('giocatrice ' + [f.pl.num, f.pl.name].filter(Boolean).join(' ')); else if (f.player) p.push('giocatrice fissata'); if (m.t) p.push('tempi −' + m.t.pre + ' s / +' + m.t.dur);
+    if (f.ask) p.push('chiede la giocatrice'); else if (f.pl) p.push('giocatrice ' + [f.pl.num, f.pl.name].filter(Boolean).join(' ')); else if (f.player) p.push('giocatrice fissata'); if (m.t) p.push('tempi ' + preTxt(m.t.pre) + ' / +' + m.t.dur);
     return p.join(' · ') || 'nessun filtro';
   }
   function maskFolders() { var s = {}; MASKS.forEach(function (m) { if (m.folder) s[m.folder] = 1; }); return Object.keys(s).sort(function (a, b) { return a.localeCompare(b); }); }
@@ -4779,7 +5304,7 @@ var LAV = (function () {
   }
   $('mon-mk').addEventListener('change', function () { refreshMonDlg(); $('mon-go').hidden = !monItems().length; });
   function refreshMonDlg() {
-    var it = monItems(), ok = it.length, per = S.pre + (isNaN(+S.dur) ? 6 : +S.dur), fast = monMode() === 'fast';
+    var it = monItems(), ok = it.length, per = Math.max(2, S.pre + (isNaN(+S.dur) ? 6 : +S.dur)), fast = monMode() === 'fast';
     $('mon-text').innerHTML = 'Creo un video unico con <b>' + ok + '</b> azioni' + (ok < it.tot ? ' (' + (it.tot - ok) + ' senza video collegato saltate)' : '') + (monSel() ? ' — solo quelle con marker, nell’ordine della lista' : '') +
       ', ognuna con i tempi impostati. Durata del video finale circa <b>' + fmtDur(ok * per) + '</b>.';
     var h = fast ? 'Modalità veloce: il video si crea molto più in fretta della sua durata, senza audio. Nel frattempo puoi continuare a usare il programma. Tieni aperta questa scheda.'
@@ -4943,13 +5468,14 @@ var LAV = (function () {
     synTimes(s);
     F.who = 'both'; F.player = '';
     rebuild();
-    if (!F.team) { var fo = $('f-team').querySelector('option[value]:not([value=""])'); if (fo) { F.team = fo.value; F.who = 'both'; rebuild(); } }
+    var inTutte = function (k) { return added.every(function (e) { return e.M.teams[0].code === k || e.M.teams[1].code === k; }); };
+    if (!F.team || !inTutte(F.team)) { F.team = added[0].M.teams.map(function (t) { return t.code; }).filter(inTutte)[0] || ''; F.who = 'both'; rebuild(); }
     setPage('analisi');
     if (perm) {
       try {
         if ((await perm) === 'granted') {
           var d = await savedDir.getDirectoryHandle(s.folder), fh = await d.getFileHandle(s.vname), file = await fh.getFile();
-          added.forEach(function (e) { attachFile(e, file, neededCams(e)[0]); });
+          synAttach(s.id, file);
         }
       } catch (x) { toast('Non trovo il video della sintesi nella cartella «' + s.folder + '». Collegalo con il pulsante Video.'); }
     } else if (!hasAll(added[0])) { toast('Scegli il video della sintesi: ' + s.vname); pendingEntry = added[0]; $('in-video').click(); }
@@ -5199,7 +5725,7 @@ var LAV = (function () {
         if (!pl) return;
         $('mp-text').textContent = 'Montaggio veloce: azione ' + (idx + 1) + ' di ' + list.length + (monJobs.length ? ' · altri ' + monJobs.length + ' in coda' : '');
         $('mp-fill').style.width = Math.round(idx / list.length * 100) + '%';
-        job.starts[idx] = outBase / 1e6; job.offs[idx] = outBase / 1e6 + (c.t - cl.start);
+        job.starts[idx] = outBase / 1e6; job.offs[idx] = outBase / 1e6 + Math.max(0, c.t - cl.start);
         var startUs = cl.start * 1e6, endUs = cl.end * 1e6, firstTs = null, lastOut = outBase - 1, derr = null, lastKey = -1e9,
           fd = rd2.n > 1 ? Math.max(1000, (rd2.dts[1] - rd2.dts[0]) / rd2.timescale * 1e6) : 33333;
         var dec = new VideoDecoder({
@@ -5353,7 +5879,7 @@ var LAV = (function () {
           if (il.length) { introList = il; delay = 3000 * il.length; introStart = performance.now(); introUntil = introStart + delay; }
           setTimeout(function () {
             if (monAbort) { clipDone(); return; }
-            introUntil = 0; curClip = cl; advancing = false; job.starts[i - 1] = (performance.now() - tRec) / 1000; job.offs[i - 1] = (performance.now() - tRec) / 1000 + (c.t - cl.start);
+            introUntil = 0; curClip = cl; advancing = false; job.starts[i - 1] = (performance.now() - tRec) / 1000; job.offs[i - 1] = (performance.now() - tRec) / 1000 + Math.max(0, c.t - cl.start);
             var p = mv.play(); if (p && p.catch) p.catch(function () {});
             guard = setTimeout(clipDone, ((cl.end - cl.start) + 10) * 1000);
           }, delay);
