@@ -939,7 +939,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v141</small></h1>
+      <h1>Reader scout video <small class="ver">v142</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
@@ -1204,7 +1204,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
         <label class="monchk"><input type="radio" name="mon-mode" value="real"> Normale <small>(in tempo reale, più lenta)</small></label>
       </div>
       <label class="monttl" id="mon-mkbox"><span class="label">Azioni da includere</span><select class="field" id="mon-mk"></select></label>
-      <label class="monttl" id="mon-qbox"><span class="label">Qualità del video</span><select class="field" id="mon-q"><option value="lite" selected>Leggera (consigliata · circa 14 MB al minuto)</option><option value="good">Buona (circa 30 MB al minuto)</option><option value="high">Alta (circa 55 MB al minuto)</option><option value="max">Massima (file molto grande)</option></select></label>
+      <label class="monttl" id="mon-qbox"><span class="label">Qualità del video</span><select class="field" id="mon-q"><option value="lite" selected>Leggera (consigliata · circa 10 MB al minuto)</option><option value="good">Buona (circa 13 MB al minuto)</option><option value="high">Alta (circa 23 MB al minuto)</option><option value="orig">Come l’originale (stessa risoluzione e qualità del video della partita)</option><option value="max">Massima (file molto grande, di solito non serve)</option></select></label>
       <label class="monttl" id="mon-snbox" hidden><span class="label">Nome (si aggiunge a SYN_data e squadre)</span><input type="text" class="field" id="mon-sname" maxlength="60" placeholder="es. palle !"></label>
       <label class="monchk"><input type="checkbox" id="mon-score" checked> Mostra il punteggio</label>
       <label class="monchk" id="mon-stepsbox" hidden><input type="checkbox" id="mon-steps" checked> Pagina con il nome del passo tra una sezione e l’altra</label>
@@ -5336,7 +5336,7 @@ var LAV = (function () {
     if (!queue.length) { toast('Nessuna azione nella lista.'); return; }
     $('mon-mk').value = ''; fillMonMk();
     var ok = monItems().length, mode = canFast ? 'fast' : 'real';
-    try { var so = JSON.parse(localStorage.getItem('reader-scout-video-mon') || 'null'); if (so) { $('mon-score').checked = so.score !== false; if (so.q && so.v === 3 && $('mon-q').querySelector('option[value="' + so.q + '"]')) $('mon-q').value = so.q; if (canFast && so.mode === 'real') mode = 'real'; } } catch (e) {}
+    try { var so = JSON.parse(localStorage.getItem('reader-scout-video-mon') || 'null'); if (so) { $('mon-score').checked = so.score !== false; if (so.q2) $('mon-q').value = so.q2; if (canFast && so.mode === 'real') mode = 'real'; } } catch (e) {}
     document.querySelector('input[name="mon-mode"][value="fast"]').disabled = !canFast;
     document.querySelector('input[name="mon-mode"][value="real"]').disabled = !canReal;
     document.querySelector('input[name="mon-mode"][value="' + (canFast || !canReal ? mode : 'real') + '"]').checked = true;
@@ -5627,7 +5627,7 @@ var LAV = (function () {
   function startMontage() {
     var showScore = $('mon-score').checked, title = $('mon-intro').checked ? $('mon-ttl').value.trim() : '';
     var fast = monMode() === 'fast', qual = $('mon-q').value;
-    try { localStorage.setItem('reader-scout-video-mon', JSON.stringify({ score: showScore, mode: fast ? 'fast' : 'real', q: qual, v: 3 })); } catch (e) {}
+    try { localStorage.setItem('reader-scout-video-mon', JSON.stringify({ score: showScore, mode: fast ? 'fast' : 'real', q2: qual })); } catch (e) {}
     var jl = [], cards = null, lastSt = -1, lastSt2 = -1, stepsAt = [];
     if (qstep && $('mon-steps').checked) cards = {};
     monItems().forEach(function (it) {
@@ -5703,12 +5703,19 @@ var LAV = (function () {
         if (!sp.supported) throw { fb: 1 };
         readers[u] = rd;
       }
-      var r0 = readers[videoFor(list[0]).url], k0 = 1;   /* stessa risoluzione dell'originale */
+      var r0 = readers[videoFor(list[0]).url], MH = { lite: 720, good: 1080 }[job.q] || 99999, k0 = Math.min(1, MH / r0.height);   /* leggera: al massimo 720 righe; le altre come l'originale */
       cw = canvas.width = Math.round(r0.width * k0 / 2) * 2; ch = canvas.height = Math.round(r0.height * k0 / 2) * 2;
       var srcFps = r0.n > 1 ? Math.max(10, Math.min(60, Math.round(1e6 / Math.max(1000, (r0.dts[1] - r0.dts[0]) / r0.timescale * 1e6)))) : 30,
-        /* qualità: bit per pixel e fotogramma, come fa Data Volley (Full HD a 30 fps: Leggera ≈ 1,9 Mb/s, Buona ≈ 4, Alta ≈ 7,5, Massima ≈ 12) */
-        BPP = { lite: 0.03, good: 0.065, high: 0.12, max: 0.2 }[job.q] || 0.03,
-        bps = Math.round(Math.max(600000, cw * ch * Math.min(srcFps, 30) * BPP));
+        /* qualità: circa 0,2 bit per pixel e fotogramma (Full HD a 30 fps ≈ 12 Mb/s), senza tetto basso come prima (6 Mb/s) */
+        QP = { lite: [0.05, 1.0e6, 3e6, 3e6], good: [0.045, 1.5e6, 3.5e6, 3.5e6], high: [0.08, 3e6, 6e6, 7e6], max: [0.8, 20e6, 24e6, 60e6] }[job.q] || [0.05, 1.0e6, 3e6, 3e6],
+        PX = Math.max(1, cw * ch / 2073600),
+        bps = Math.round(Math.max(QP[1], Math.min((sink0() ? QP[2] : QP[3]) * PX, cw * ch * srcFps * QP[0])));
+      /* misurato su video di partita 720p: Buona ~ qualità a occhio uguale all'originale, Alta un gradino sopra (mai meno di prima) */
+      var BPPN = { good: 0.0615, high: 0.11 }[job.q]; if (BPPN) bps = Math.max(bps, Math.round(cw * ch * Math.min(srcFps, 30) * BPPN));
+      if (job.q === 'orig') {   /* come il video della partita: stessa risoluzione e 1,5 volte i suoi dati (ricodificare fa perdere un po') */
+        var sb = 0, sd = 0; for (var uu in readers) { var rr = readers[uu], by = 0; for (var si = 0; si < rr.n; si++) by += rr.size[si]; var du = rr.n / srcFps; if (du > 0 && by * 8 / du > sb) sb = by * 8 / du; }
+        bps = Math.round(Math.max(cw * ch * Math.min(srcFps, 30) * 0.0615, Math.min(60e6, sb * 1.5)));
+      }
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       var big = cw * ch > 2200000, cands = (big ? [['avc', 'avc1.640034'], ['avc', 'avc1.640033'], ['avc', 'avc1.64002a']] : [['avc', 'avc1.64002a'], ['avc', 'avc1.640028']]).concat([['avc', 'avc1.4d0028'], ['avc', 'avc1.42e028'], ['vp9', big ? 'vp09.00.50.08' : 'vp09.00.10.08']]), chosen = null;
       for (var ci = 0; ci < cands.length && !chosen; ci++) {
@@ -5816,7 +5823,7 @@ var LAV = (function () {
     var wq = Promise.resolve(), cw = 0, ch = 0, curC = null, curClip = null, wk = null, lock = null, drawT = null, mr = null, i = 0, guard = null, advancing = false;
     function size() {
       if (cw) return;
-      var w = mv.videoWidth || 1280, h = mv.videoHeight || 720, k = 1;
+      var w = mv.videoWidth || 1280, h = mv.videoHeight || 720, k = Math.min(1, MHR / h);
       cw = canvas.width = Math.round(w * k / 2) * 2; ch = canvas.height = Math.round(h * k / 2) * 2;
     }
     function badge() { monBadge(ctx, cw, ch, curC, showScore); }
@@ -5858,7 +5865,7 @@ var LAV = (function () {
       } else if (wr) { try { wr.w.abort(); } catch (e) {} }
     }
     var tRec = 0;
-    var RBPS = Math.round(Math.max(800000, canvas.width * canvas.height * 30 * ({ lite: 0.035, good: 0.07, high: 0.12, max: 0.2 }[job.q] || 0.035)));
+    var RBPS = { lite: 2e6, good: 3.5e6, high: 6e6, orig: 6e6, max: 22e6 }[job.q] || 2.5e6, MHR = { lite: 720, good: 1080 }[job.q] || 99999;
     function startRec() {
       var stream = canvas.captureStream(30);
       if (monAudio) monAudio.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
