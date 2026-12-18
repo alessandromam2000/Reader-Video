@@ -939,7 +939,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v140</small></h1>
+      <h1>Reader scout video <small class="ver">v141</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
@@ -6148,7 +6148,7 @@ var LAV = (function () {
     return { x: x, y: y };
   }
   /* coordinate di Data Volley (YYXX su 100x100): il campo occupa x 12-88 e y 7,3-96,3, rete a y 51,8 (misurato sulle schermate di Data Volley) */
-  var DV_X0 = 12, DV_XS = 9 / 76, DV_YN = 51.8, DV_YS = 0.2021;
+  var DV_X0 = 10, DV_XS = 9 / 80, DV_YN = 50.6, DV_YS = 0.234;
   function dvToPx(o) {
     var xm = (o.x - DV_X0) * DV_XS, own = o.y <= DV_YN, ym = Math.abs(o.y - DV_YN) * DV_YS;
     return { x: CX + xm / 9 * CWD, y: own ? NETB + ym / 9 * CHALF : CY + CHALF - ym / 9 * CHALF };
@@ -6366,6 +6366,8 @@ var LAV = (function () {
     var e = c.e, c4 = null, c6 = null, ps = cevalid('sz'), pe = cevalid('ez');
     if (ps && ps.d) c4 = pxToDv(ps.x, ps.y);
     if (pe && pe.d && ceEn('ez')) c6 = pxToDv(pe.x, pe.y);
+    if (c4 == null && c.sc && (code.substr(9, 1) !== c.code.substr(9, 1) || code.substr(6, 2) !== c.code.substr(6, 2))) { var s4 = cestart(); if (s4) c4 = pxToDv(s4.x, s4.y); }
+    if (c6 == null && c.ec && ceEn('ez') && code.substr(10, 2) !== c.code.substr(10, 2)) { var s6 = ceend(); if (s6) c6 = pxToDv(s6.x, s6.y); }
     /* prima di scrivere controllo che la riga del file sia davvero questa azione (se no la cerco, e se non la trovo non tocco niente) */
     function lnOk(txt, ln, cd) { var l = txt.split(/\r?\n/)[ln]; return l != null && l.split(';')[0] === cd; }
     if (!lnOk(e.text, c.ln, c.code)) {
