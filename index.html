@@ -939,7 +939,7 @@ sha(v).then(function(h){if(H.indexOf(h)>=0){try{localStorage.setItem(K,h)}catch(
 <div class="app" id="app">
   <header class="top">
     <div class="brand">
-      <h1>Reader scout video <small class="ver">v139</small></h1>
+      <h1>Reader scout video <small class="ver">v140</small></h1>
       <div class="credit">Creato da Alessandro Mamprin</div>
       <div class="matchline" id="matchline">Carico lo scout…</div>
     </div>
@@ -6190,7 +6190,12 @@ var LAV = (function () {
       rows.forEach(function (r, ri) { r.forEach(function (z, ci) { s += '<text x="' + (CX + ci * CWD / 3 + CWD / 6) + '" y="' + (y0 + ri * CHALF / 3 + CHALF / 6 + 5) + '" text-anchor="middle" font-size="14" fill="#c4ccd6" font-family="monospace">' + z + '</text>'; }); });
     });
     var p1 = cestart(), p2 = ceend();
-    if (p1 && p2) s += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#b9a35a" stroke-width="2" stroke-dasharray="5 4"/>';
+    if (p1 && p2) { /* come in Data Volley: H forte = dritta, P piazzato = zig zag, T tocco = parabola */
+      var ht = CE.cd.charAt(3) === 'A' ? ceGet(12) : '', ddx = p2.x - p1.x, ddy = p2.y - p1.y, dL = Math.sqrt(ddx * ddx + ddy * ddy) || 1, nx = -ddy / dL, ny = ddx / dL, dd = 'M' + p1.x + ',' + p1.y + ' L' + p2.x + ',' + p2.y;
+      if (ht === 'T') { var cxm = CX + CWD / 2, cym = p2.y < CY + CHALF + CNET / 2 ? CY + CHALF / 2 : NETB + CHALF / 2, bb = .25 * dL, mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dq = function (k) { var u = mx + k * nx * bb - cxm, v = my + k * ny * bb - cym; return u * u + v * v; }, sg = dq(-1) < dq(1) ? -1 : 1; dd = 'M' + p1.x + ',' + p1.y + ' Q' + (mx + sg * nx * bb).toFixed(1) + ',' + (my + sg * ny * bb).toFixed(1) + ' ' + p2.x + ',' + p2.y; }
+      else if (ht === 'P' && dL > 30) { var nz = Math.max(2, Math.round(dL / 12)); dd = 'M' + p1.x + ',' + p1.y; for (var zi = 1; zi < nz; zi++) dd += ' L' + (p1.x + ddx * zi / nz + nx * (zi % 2 ? 5 : -5)).toFixed(1) + ',' + (p1.y + ddy * zi / nz + ny * (zi % 2 ? 5 : -5)).toFixed(1); dd += ' L' + p2.x + ',' + p2.y; }
+      s += '<path d="' + dd + '" fill="none" stroke="#b9a35a" stroke-width="2" stroke-linejoin="round"' + (ht === 'P' || ht === 'T' ? '' : ' stroke-dasharray="5 4"') + '/>';
+    }
     if (p1) s += '<circle cx="' + p1.x + '" cy="' + p1.y + '" r="14" fill="#f6e9a8" stroke="#8a7a2a" stroke-width="2"/><text x="' + p1.x + '" y="' + (p1.y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#333">' + esc(CE.cd.substr(1, 2).replace(/^0/, '')) + '</text>';
     if (p2) s += '<circle cx="' + p2.x + '" cy="' + p2.y + '" r="3.5" fill="#1f5fe0" stroke="#fff" stroke-width="1.5"/>';
     return s + '</svg>';
